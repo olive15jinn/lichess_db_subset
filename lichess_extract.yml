@@ -1,0 +1,112 @@
+# Lichess extract - runs lichess_extract_011.py on GitHub's machines,
+# one job per month, several months at the same time.
+#
+# To start: repository -> Actions tab -> "Lichess extract" -> Run workflow,
+# enter the months, press the green Run workflow button.
+# When a month finishes, its zip is under "Artifacts" at the bottom of the
+# run's page, and its stats are shown on the run's Summary page.
+
+name: Lichess extract
+
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months: one (2026-06), a list (2026-01,2026-03) or a range (2026-01..2026-06)"
+        required: true
+        default: "2026-06"
+      days_limit:
+        description: "Test only: read days 1..N of each month (leave empty for whole months)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Work out the months
+    runs-on: ubuntu-latest
+    outputs:
+      months: ${{ steps.months.outputs.list }}
+    steps:
+      - id: months
+        env:
+          MONTHS: ${{ inputs.months }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, sys
+          text = os.environ["MONTHS"].replace(" ", "")
+          out = []
+          for part in filter(None, text.split(",")):
+              if ".." in part:
+                  a, b = part.split("..", 1)
+              else:
+                  a = b = part
+              for m in (a, b):
+                  if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m):
+                      sys.exit(f"'{m}' is not a month like 2026-06")
+              y, mo = int(a[:4]), int(a[5:])
+              while (y, mo) <= (int(b[:4]), int(b[5:])):
+                  out.append(f"{y:04d}-{mo:02d}")
+                  mo += 1
+                  if mo == 13:
+                      y, mo = y + 1, 1
+          out = sorted(set(out))
+          if not out:
+              sys.exit("no months given")
+          if len(out) > 60:
+              sys.exit("more than 60 months at once - please split the request")
+          print("months:", ", ".join(out))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("list=" + json.dumps(out) + "\n")
+          PY
+
+  extract:
+    name: Extract ${{ matrix.month }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355            # GitHub's hard limit is 360 per job
+    strategy:
+      fail-fast: false              # one failed month doesn't stop the others
+      matrix:
+        month: ${{ fromJSON(needs.plan.outputs.months) }}
+    steps:
+      - name: Get the script
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install "zstandard>=0.22" requests
+
+      - name: Extract games
+        env:
+          LX_START_MONTH: ${{ matrix.month }}
+          LX_END_MONTH: ${{ matrix.month }}
+          LX_DAYS_LIMIT: ${{ inputs.days_limit }}
+          PYTHONUNBUFFERED: "1"     # show progress lines as they happen
+        run: python lichess_extract_011.py
+
+      - name: Show the stats on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for z in lichess_out/*.zip; do
+            echo "### $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            unzip -p "$z" '*_stats.txt' >> "$GITHUB_STEP_SUMMARY" || true
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Save the zip as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lichess_${{ matrix.month }}
+          path: lichess_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0      # the file is already a zip
