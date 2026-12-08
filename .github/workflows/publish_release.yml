@@ -1,0 +1,117 @@
+# Publish to release - copies the finished monthly zips from the runs'
+# Artifacts into one permanent GitHub Release (default tag "classical"),
+# where they stay for good and download as plain zips.
+#
+# To start: Actions tab -> "Publish to release" -> Run workflow -> Run workflow.
+# Safe to run again: months already in the release are skipped, unless a
+# newer run of that month exists, which then replaces the older file.
+
+name: Publish to release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release to add the zips to (created if it doesn't exist)"
+        required: true
+        default: "classical"
+      release_title:
+        description: "Title for the release, if it has to be created"
+        required: true
+        default: "Classical games"
+
+permissions:
+  contents: write      # create the release and upload files to it
+  actions: read        # list and download the runs' artifacts
+
+jobs:
+  publish:
+    name: Copy artifacts into the release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+          TITLE: ${{ inputs.release_title }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, zipfile, glob, shutil
+
+          repo, tag, title = os.environ["GH_REPO"], os.environ["TAG"], os.environ["TITLE"]
+
+          def gh(*args, capture=True):
+              r = subprocess.run(["gh", *args], capture_output=capture, text=True)
+              if r.returncode != 0:
+                  raise RuntimeError(f"gh {' '.join(args)} failed: {r.stderr.strip()}")
+              return r.stdout
+
+          # 1. make sure the release exists
+          if subprocess.run(["gh", "release", "view", tag], capture_output=True).returncode != 0:
+              gh("release", "create", tag, "--title", title, "--notes",
+                 "Monthly extracts from the Lichess database (https://database.lichess.org), "
+                 "public domain (CC0). One zip per month: the .pgn plus a _stats.txt.")
+              print(f"created release '{tag}'")
+
+          # 2. what is already in it (file name -> upload time)
+          assets = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
+          have = {a["name"]: a.get("updatedAt") or a.get("createdAt") or "" for a in assets}
+          print(f"release '{tag}' already has {len(have)} file(s)")
+
+          # 3. every unexpired lichess_* artifact; newest per name
+          pages = gh("api", "--paginate", f"repos/{repo}/actions/artifacts?per_page=100",
+                     "--jq", ".artifacts[]")
+          newest = {}
+          for line in pages.splitlines():
+              a = json.loads(line)
+              if a["expired"] or not a["name"].startswith("lichess_"):
+                  continue
+              if a["name"] not in newest or a["created_at"] > newest[a["name"]]["created_at"]:
+                  newest[a["name"]] = a
+          print(f"found {len(newest)} month(s) in the runs' artifacts")
+
+          added = replaced = skipped = 0
+          problems = []
+          for name in sorted(newest):
+              a = newest[name]
+              work = f"/tmp/{name}"
+              shutil.rmtree(work, ignore_errors=True)
+              os.makedirs(work)
+              try:
+                  with open(f"{work}/artifact.zip", "wb") as f:
+                      subprocess.run(["gh", "api", f"repos/{repo}/actions/artifacts/{a['id']}/zip"],
+                                     stdout=f, check=True)
+                  with zipfile.ZipFile(f"{work}/artifact.zip") as z:
+                      z.extractall(work)
+                  inner = [p for p in glob.glob(f"{work}/*.zip") if not p.endswith("/artifact.zip")]
+                  if not inner:
+                      raise RuntimeError("no zip inside the artifact")
+                  for path in inner:
+                      fname = os.path.basename(path)
+                      if fname in have and have[fname] >= a["created_at"]:
+                          print(f"   {fname}: already in the release - skipped")
+                          skipped += 1
+                          continue
+                      gh("release", "upload", tag, path, "--clobber")
+                      if fname in have:
+                          print(f"   {fname}: replaced with the newer run's file")
+                          replaced += 1
+                      else:
+                          print(f"   {fname}: added")
+                          added += 1
+              except Exception as e:
+                  problems.append(f"{name}: {e}")
+                  print(f"   {name}: PROBLEM - {e}")
+              finally:
+                  shutil.rmtree(work, ignore_errors=True)
+
+          summary = (f"Release '{tag}': {added} added, {replaced} replaced, {skipped} already there"
+                     + (f", {len(problems)} problem(s)" if problems else ""))
+          print("\n" + summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### {summary}\n")
+              for p in problems:
+                  f.write(f"- {p}\n")
+          sys.exit(1 if problems else 0)
+          PY
