@@ -1,0 +1,23 @@
+# Months for the supervisor (.github/workflows/supervisor.yml) to extract.
+#
+# Edit this file on GitHub (pencil icon) whenever you like; the supervisor
+# reads it every time it wakes up (about every 15 minutes).
+#
+# Settings (name = value):
+#   at_once         months extracted at the same time (1 or 2; 0 = pause)
+#   parts           pieces per month (each on its own GitHub machine)
+#   pieces_at_once  pieces of one month downloading at the same time
+#   max_retries     times a failed month is re-run (only its failed pieces)
+#                   before the supervisor gives up on it and flags it
+#
+# Months: one per line (2021-06) or a range (2021-01..2021-12), done in the
+# order listed. Months already in the "classical" release are skipped, and so
+# are months Lichess hasn't published yet (they are picked up once it has).
+# Lines starting with # are ignored.
+
+at_once = 1
+parts = 8
+pieces_at_once = 8
+max_retries = 2
+
+2021-01..2026-11
