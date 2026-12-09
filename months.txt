@@ -15,9 +15,9 @@
 # are months Lichess hasn't published yet (they are picked up once it has).
 # Lines starting with # are ignored.
 
-at_once = 1
+at_once = 2
 parts = 8
 pieces_at_once = 8
 max_retries = 2
 
-2021-01..2026-11
+2020-01..2026-11
