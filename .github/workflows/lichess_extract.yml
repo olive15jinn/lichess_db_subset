@@ -1,10 +1,21 @@
-# Lichess extract - runs lichess_extract_011.py on GitHub's machines,
-# one job per month, several months at the same time.
+# Lichess extract (version for lichess_extract_012.py) - each month is cut
+# into PARTS pieces that run on separate GitHub machines at the same time;
+# a final job joins each month's pieces and publishes the month.
 #
 # To start: repository -> Actions tab -> "Lichess extract" -> Run workflow,
-# enter the months, press the green Run workflow button.
-# When a month finishes, its zip is under "Artifacts" at the bottom of the
-# run's page, and its stats are shown on the run's Summary page.
+# fill in the boxes, press the green Run workflow button.
+#
+# What you get (same as before): one classical_YYYY-MM.zip per month, added to
+# the permanent release (default tag "classical"), also kept under the run's
+# Artifacts for 90 days, with its stats on the run's Summary page.
+# The pieces are kept as artifacts for 14 days so the join can be re-run.
+#
+# If a piece fails: when the run has finished, press "Re-run failed jobs".
+# GitHub re-runs only the failed piece(s) and then the join, which picks up
+# all the pieces.
+#
+# Limits: at most 250 pieces per run (months x pieces); GitHub allows 256 jobs.
+# Test runs (days_limit filled in) use 1 piece and are NOT added to the release.
 
 name: Lichess extract
 
@@ -12,65 +23,97 @@ on:
   workflow_dispatch:
     inputs:
       months:
-        description: "Months: one (2026-06), a list (2026-01,2026-03) or a range (2026-01..2026-06)"
+        description: "Months: one (2021-06), a list (2021-06,2022-02) or a range (2021-01..2021-12)"
         required: true
-        default: "2026-06"
+        default: "2021-06"
+      parts:
+        description: "Pieces per month (each runs on its own machine)"
+        required: true
+        default: "8"
+      max_parallel:
+        description: "Most pieces downloading at the same time"
+        required: true
+        default: "8"
       days_limit:
         description: "Test only: read days 1..N of each month (leave empty for whole months)"
         required: false
         default: ""
+      release_tag:
+        description: "Release that finished months are added to"
+        required: true
+        default: "classical"
 
 permissions:
   contents: read
 
 jobs:
   plan:
-    name: Work out the months
+    name: Work out the pieces
     runs-on: ubuntu-latest
     outputs:
-      months: ${{ steps.months.outputs.list }}
+      pieces: ${{ steps.plan.outputs.pieces }}
+      parts: ${{ steps.plan.outputs.parts }}
+      max_parallel: ${{ steps.plan.outputs.max_parallel }}
     steps:
-      - id: months
+      - id: plan
         env:
           MONTHS: ${{ inputs.months }}
+          PARTS: ${{ inputs.parts }}
+          MAXP: ${{ inputs.max_parallel }}
+          DAYS: ${{ inputs.days_limit }}
         run: |
           python3 - <<'PY'
           import os, re, json, sys
           text = os.environ["MONTHS"].replace(" ", "")
-          out = []
+          months = []
           for part in filter(None, text.split(",")):
-              if ".." in part:
-                  a, b = part.split("..", 1)
-              else:
-                  a = b = part
+              a, b = part.split("..", 1) if ".." in part else (part, part)
               for m in (a, b):
                   if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m):
-                      sys.exit(f"'{m}' is not a month like 2026-06")
+                      sys.exit(f"'{m}' is not a month like 2021-06")
               y, mo = int(a[:4]), int(a[5:])
               while (y, mo) <= (int(b[:4]), int(b[5:])):
-                  out.append(f"{y:04d}-{mo:02d}")
+                  months.append(f"{y:04d}-{mo:02d}")
                   mo += 1
                   if mo == 13:
                       y, mo = y + 1, 1
-          out = sorted(set(out))
-          if not out:
+          months = sorted(set(months))
+          if not months:
               sys.exit("no months given")
-          if len(out) > 60:
-              sys.exit("more than 60 months at once - please split the request")
-          print("months:", ", ".join(out))
+          try:
+              parts, maxp = int(os.environ["PARTS"]), int(os.environ["MAXP"])
+          except ValueError:
+              sys.exit("parts and max_parallel must be whole numbers")
+          if not 1 <= parts <= 64:
+              sys.exit("parts must be 1..64")
+          if not 1 <= maxp <= 20:
+              sys.exit("max_parallel must be 1..20 (a free account runs at most 20 jobs at once)")
+          if os.environ["DAYS"].strip():
+              parts = 1
+              print("days_limit test: using 1 piece per month")
+          pieces = [{"month": m, "part": k, "parts": parts}
+                    for m in months for k in range(1, parts + 1)]
+          if len(pieces) > 250:
+              sys.exit(f"{len(months)} months x {parts} pieces = {len(pieces)} jobs; GitHub allows "
+                       f"at most 256 per run. Use fewer months per run (at most {250 // parts}).")
+          print(f"months: {', '.join(months)}")
+          print(f"{parts} piece(s) per month, {len(pieces)} piece job(s), at most {maxp} at once")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write("list=" + json.dumps(out) + "\n")
+              f.write("pieces=" + json.dumps(pieces) + "\n")
+              f.write(f"parts={parts}\n")
+              f.write(f"max_parallel={maxp}\n")
           PY
 
   extract:
-    name: Extract ${{ matrix.month }}
+    name: Extract ${{ matrix.month }} part ${{ matrix.part }}/${{ matrix.parts }}
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 355            # GitHub's hard limit is 360 per job
     strategy:
-      fail-fast: false              # one failed month doesn't stop the others
+      fail-fast: false              # one failed piece doesn't stop the others
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
       matrix:
-        month: ${{ fromJSON(needs.plan.outputs.months) }}
+        include: ${{ fromJSON(needs.plan.outputs.pieces) }}
     steps:
       - name: Get the script
         uses: actions/checkout@v4
@@ -87,14 +130,65 @@ jobs:
         env:
           LX_START_MONTH: ${{ matrix.month }}
           LX_END_MONTH: ${{ matrix.month }}
+          LX_PART: ${{ matrix.part }}
+          LX_PARTS: ${{ matrix.parts }}
           LX_DAYS_LIMIT: ${{ inputs.days_limit }}
           PYTHONUNBUFFERED: "1"     # show progress lines as they happen
-        run: python lichess_extract_011.py
+        run: python lichess_extract_012.py
 
-      - name: Show the stats on the run's Summary page
+      - name: Save the piece as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: piece_${{ matrix.month }}_${{ matrix.part }}of${{ matrix.parts }}
+          path: lichess_out/*_part*of*.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0      # the file is already a zip
+          overwrite: true
+
+  join:
+    name: Join pieces and publish
+    needs: [plan, extract]
+    if: ${{ always() && needs.plan.result == 'success' }}   # also after failed pieces
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write               # needed to add zips to the release
+    steps:
+      - name: Get the script
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install "zstandard>=0.22" requests
+
+      - name: Download the pieces
+        uses: actions/download-artifact@v4
+        continue-on-error: true     # no pieces at all -> the join reports it
+        with:
+          pattern: piece_*
+          path: pieces
+
+      - name: Join the pieces of each month
+        env:
+          LX_MERGE_DIR: pieces
+          LX_DAYS_LIMIT: ${{ inputs.days_limit }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          mkdir -p pieces
+          python lichess_extract_012.py
+
+      - name: Show the results on the run's Summary page
         if: always()
         run: |
           shopt -s nullglob
+          echo "### Join report" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat lichess_out/merge_report.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no report" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
           for z in lichess_out/*.zip; do
             echo "### $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -102,11 +196,37 @@ jobs:
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           done
 
-      - name: Save the zip as an artifact
+      - name: Save the joined months as an artifact
+        if: ${{ hashFiles('lichess_out/*.zip') != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: lichess_${{ matrix.month }}
+          name: lichess_run${{ github.run_id }}
           path: lichess_out/*.zip
-          if-no-files-found: error
           retention-days: 90
-          compression-level: 0      # the file is already a zip
+          compression-level: 0
+          overwrite: true
+
+      - name: Add the joined months to the release
+        if: ${{ inputs.days_limit == '' && hashFiles('lichess_out/*.zip') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Classical games" \
+              --notes "Monthly extracts from the Lichess database (https://database.lichess.org), public domain (CC0). One zip per month: the .pgn plus a _stats.txt."
+          for z in lichess_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "added $(basename "$z") to release '$TAG'"
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Check every month was joined
+        run: |
+          if grep -q "NOT joined" lichess_out/merge_report.txt 2>/dev/null; then
+            grep "NOT joined" lichess_out/merge_report.txt
+            echo "Some months were not joined (see above). Press 'Re-run failed jobs' when the run has finished."
+            exit 1
+          fi
+          echo "all months joined"
