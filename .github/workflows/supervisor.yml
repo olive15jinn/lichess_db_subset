@@ -1,7 +1,9 @@
 # Supervisor - works through the months in months.txt, a few at a time.
 #
-# Wakes up about every 15 minutes (GitHub's timer can run a few minutes
-# late), looks at what is finished, running or failed, and:
+# Wakes up when a "Lichess extract" run finishes (that run wakes it, and it
+# waits 60 s so the run has fully ended), and also on a timer as a backup
+# (GitHub's timer is best effort and can be hours late). Each time it looks
+# at what is finished, running or failed, and:
 #   * starts the next month(s) from months.txt when fewer than `at_once`
 #     months are running - each month is its own "Lichess extract" run, cut
 #     into `parts` pieces; that run joins the pieces and publishes the month
@@ -26,6 +28,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      wait_seconds:
+        description: "Wait this many seconds before looking (used when a finishing month wakes the supervisor)"
+        required: false
+        default: "0"
 
 permissions:
   actions: write          # start "Lichess extract" runs and re-run failed ones
@@ -40,6 +47,10 @@ jobs:
     name: Check months and start the next ones
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for the run that woke us to finish
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.wait_seconds != '' && inputs.wait_seconds != '0' }}
+        run: sleep "${{ inputs.wait_seconds }}"
+
       - name: Get months.txt
         uses: actions/checkout@v4
 

@@ -154,6 +154,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write               # needed to add zips to the release
+      actions: write                # needed to wake the supervisor at the end
     steps:
       - name: Get the script
         uses: actions/checkout@v4
@@ -231,3 +232,16 @@ jobs:
             exit 1
           fi
           echo "all months joined"
+
+      - name: Wake the supervisor
+        # Runs whether the month worked or not, so the supervisor can start the
+        # next month (or re-run this one's failed pieces) straight away instead
+        # of waiting for GitHub's timer. The supervisor waits 60 s before it
+        # looks, by which time this run has finished. Harmless if there is no
+        # supervisor workflow.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run supervisor.yml -f wait_seconds=60 || echo "no supervisor to wake - fine"
