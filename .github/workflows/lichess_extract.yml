@@ -18,6 +18,7 @@
 # Test runs (days_limit filled in) use 1 piece and are NOT added to the release.
 
 name: Lichess extract
+run-name: Lichess extract ${{ inputs.months }}
 
 on:
   workflow_dispatch:

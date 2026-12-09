@@ -1,0 +1,204 @@
+# Supervisor - works through the months in months.txt, a few at a time.
+#
+# Wakes up about every 15 minutes (GitHub's timer can run a few minutes
+# late), looks at what is finished, running or failed, and:
+#   * starts the next month(s) from months.txt when fewer than `at_once`
+#     months are running - each month is its own "Lichess extract" run, cut
+#     into `parts` pieces; that run joins the pieces and publishes the month
+#     to the release as soon as its own pieces are done;
+#   * re-runs the failed pieces of a failed month (up to `max_retries` times),
+#     then flags it as given up;
+#   * skips months already in the release, and months Lichess hasn't
+#     published yet (they are picked up once Lichess publishes them).
+# Its Summary page shows a table of every month and what it is doing.
+#
+# Start it: nothing to do - once this file is in .github/workflows it runs by
+# itself. To check now: Actions -> Supervisor -> Run workflow.
+# Pause: set at_once = 0 in months.txt (running months finish; nothing new
+# starts), or disable this workflow (Actions -> Supervisor -> ... -> Disable).
+#
+# Note: GitHub switches off timed workflows in a public repository after 60
+# days with no new commits; re-enable with one click on the Actions page.
+
+name: Supervisor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write          # start "Lichess extract" runs and re-run failed ones
+  contents: read          # read months.txt and the release
+
+concurrency:
+  group: supervisor
+  cancel-in-progress: false
+
+jobs:
+  supervise:
+    name: Check months and start the next ones
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get months.txt
+        uses: actions/checkout@v4
+
+      - name: Supervise
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: classical
+          EXTRACT_WORKFLOW: lichess_extract.yml
+          LICHESS_URL: "https://database.lichess.org/standard/lichess_db_standard_rated_{ym}.pgn.zst"
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys, urllib.request, urllib.error
+
+          repo, tag = os.environ["GH_REPO"], os.environ["RELEASE_TAG"]
+          wf, lichess = os.environ["EXTRACT_WORKFLOW"], os.environ["LICHESS_URL"]
+          summary = open(os.environ["GITHUB_STEP_SUMMARY"], "a")
+
+          def gh(*args):
+              r = subprocess.run(["gh", *args], capture_output=True, text=True)
+              if r.returncode != 0:
+                  raise RuntimeError(f"gh {' '.join(args)}: {r.stderr.strip()}")
+              return r.stdout
+
+          def expand(text):
+              """'2021-06' / '2021-01..2021-03' / '2021-06,2022-02' -> list of months"""
+              out = []
+              for part in filter(None, text.replace(" ", "").split(",")):
+                  a, b = part.split("..", 1) if ".." in part else (part, part)
+                  if not (re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", a)
+                          and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", b)):
+                      return None
+                  y, m = int(a[:4]), int(a[5:])
+                  while (y, m) <= (int(b[:4]), int(b[5:])):
+                      out.append(f"{y:04d}-{m:02d}")
+                      m += 1
+                      if m == 13:
+                          y, m = y + 1, 1
+              return out
+
+          # --- months.txt ------------------------------------------------------
+          settings = {"at_once": 1, "parts": 8, "pieces_at_once": 8, "max_retries": 2}
+          months = []
+          for raw in open("months.txt", encoding="utf-8"):
+              line = raw.split("#", 1)[0].strip()
+              if not line:
+                  continue
+              if "=" in line:
+                  k, v = (x.strip() for x in line.split("=", 1))
+                  if k not in settings or not v.isdigit():
+                      sys.exit(f"months.txt: don't understand setting line {raw.strip()!r}")
+                  settings[k] = int(v)
+                  continue
+              got = expand(line)
+              if got is None:
+                  sys.exit(f"months.txt: {raw.strip()!r} is not a month like 2021-06 or a range")
+              months += [m for m in got if m not in months]
+          at_once, parts = settings["at_once"], settings["parts"]
+          pieces, retries = settings["pieces_at_once"], settings["max_retries"]
+          print(f"settings: {settings}; {len(months)} month(s) listed")
+
+          # --- what is done: the release -----------------------------------------
+          done = set()
+          try:
+              assets = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
+              for a in assets:
+                  m = re.fullmatch(r"classical_(\d{4}-\d{2})\.zip", a["name"])
+                  if m:
+                      done.add(m.group(1))
+          except RuntimeError as e:
+              print(f"no release '{tag}' yet ({e})")
+
+          # --- what is running / failed: the extract runs ------------------------
+          runs = []
+          for page in range(1, 6):
+              data = json.loads(gh("api", f"repos/{repo}/actions/workflows/{wf}/runs"
+                                         f"?per_page=100&page={page}"))
+              runs += data["workflow_runs"]
+              if len(data["workflow_runs"]) < 100:
+                  break
+          by_month = {}          # month -> its runs, newest first
+          for r in runs:         # the API lists newest first
+              t = (r.get("display_title") or "")
+              mt = re.fullmatch(r"Lichess extract (.+)", t)
+              covered = expand(mt.group(1)) if mt else None
+              for m in covered or []:
+                  by_month.setdefault(m, []).append(r)
+          ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
+
+          def published(ym):
+              req = urllib.request.Request(lichess.format(ym=ym), method="HEAD")
+              try:
+                  urllib.request.urlopen(req, timeout=30)
+                  return True
+              except urllib.error.HTTPError as e:
+                  return False if e.code == 404 else None
+              except Exception:
+                  return None
+
+          # --- decide ------------------------------------------------------------
+          rows, gave_up = [], []
+          active = sum(1 for m in months if m not in done and by_month.get(m)
+                       and by_month[m][0]["status"] in ACTIVE)
+          print(f"{len(done & set(months))} listed month(s) already in the release; "
+                f"{active} running; room for {max(0, at_once - active)} more")
+
+          for m in months:
+              link = ""
+              if m in done:
+                  rows.append((m, "done (in the release)", link))
+                  continue
+              mruns = by_month.get(m, [])
+              latest = mruns[0] if mruns else None
+              if latest:
+                  link = latest["html_url"]
+              if latest and latest["status"] in ACTIVE:
+                  rows.append((m, f"running (attempt {latest['run_attempt']})", link))
+                  continue
+              attempts = sum(r["run_attempt"] for r in mruns)
+              if latest and attempts > retries:
+                  rows.append((m, f"GAVE UP after {attempts} attempts - look at the run", link))
+                  gave_up.append(m)
+                  continue
+              if active >= at_once:
+                  rows.append((m, "waiting" + (f" (last try: {latest['conclusion']})" if latest else ""), link))
+                  continue
+              if latest and latest["conclusion"] in ("failure", "cancelled", "timed_out"):
+                  single = expand(re.fullmatch(r"Lichess extract (.+)",
+                                               latest["display_title"]).group(1)) == [m]
+                  if single:
+                      gh("api", "-X", "POST", f"repos/{repo}/actions/runs/{latest['id']}/rerun-failed-jobs")
+                      active += 1
+                      rows.append((m, f"RE-RUNNING failed pieces (attempt {latest['run_attempt'] + 1})", link))
+                      continue
+              pub = published(m)
+              if pub is False:
+                  rows.append((m, "not published by Lichess yet", ""))
+                  continue
+              if pub is None:
+                  rows.append((m, "couldn't reach Lichess - will try next time", ""))
+                  continue
+              gh("workflow", "run", wf, "-f", f"months={m}", "-f", f"parts={parts}",
+                 "-f", f"max_parallel={pieces}", "-f", f"release_tag={tag}")
+              active += 1
+              rows.append((m, "STARTED now", ""))
+
+          # --- report --------------------------------------------------------------
+          counts = {}
+          for _, s, _ in rows:
+              key = s.split(" (")[0].split(" -")[0]
+              counts[key] = counts.get(key, 0) + 1
+          head = ", ".join(f"{n} {k}" for k, n in counts.items())
+          print(head)
+          summary.write(f"### Supervisor: {head}\n\n"
+                        f"Settings: at_once {at_once}, parts {parts}, pieces_at_once {pieces}, "
+                        f"max_retries {retries}\n\n| Month | Status | Run |\n|---|---|---|\n")
+          for m, s, link in rows:
+              print(f"   {m}  {s}")
+              summary.write(f"| {m} | {s} | {f'[open]({link})' if link else ''} |\n")
+          for m in gave_up:
+              print(f"::warning::{m}: given up after {retries + 1} attempts - open its run to see why")
+          PY
