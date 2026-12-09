@@ -1,4 +1,4 @@
-# Lichess extract (version for lichess_extract_012.py) - each month is cut
+# Lichess extract (version for lichess_extract_014.py) - each month is cut
 # into PARTS pieces that run on separate GitHub machines at the same time;
 # a final job joins each month's pieces and publishes the month.
 #
@@ -134,7 +134,7 @@ jobs:
           LX_PARTS: ${{ matrix.parts }}
           LX_DAYS_LIMIT: ${{ inputs.days_limit }}
           PYTHONUNBUFFERED: "1"     # show progress lines as they happen
-        run: python lichess_extract_012.py
+        run: python lichess_extract_014.py
 
       - name: Save the piece as an artifact
         uses: actions/upload-artifact@v4
@@ -179,7 +179,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           mkdir -p pieces
-          python lichess_extract_012.py
+          python lichess_extract_014.py
 
       - name: Show the results on the run's Summary page
         if: always()
