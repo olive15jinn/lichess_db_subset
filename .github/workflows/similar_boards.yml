@@ -1,0 +1,248 @@
+# Similar boards (version for similar_boards_001.py) - test run that finds
+# similar (not identical) positions within one month of the "classical"
+# release, searching from seed positions taken from a percentage of the games.
+#   1. prep  - one job: replays the month, merges identical positions, groups
+#              them by material, picks the seeds
+#   2. part  - PARTS jobs at once: each searches from its share of the seeds
+#   3. join  - one job: combines the parts, writes the CSVs + stats, publishes
+#
+# To start: repository -> Actions tab -> "Similar boards" -> Run workflow,
+# fill in the boxes (or keep the defaults), press the green Run workflow button.
+#
+# What you get:
+#   - stats and the top 30 seeds on the run's Summary page
+#   - similar_YYYY-MM.zip (similar_seeds_YYYY-MM.csv, similar_pairs_YYYY-MM.csv,
+#     similar_YYYY-MM_stats.txt) under the run's Artifacts (90 days) and added
+#     to the release "similar"
+# Working files between the steps are kept as artifacts for 3 days.
+# If a part fails: when the run has finished, press "Re-run failed jobs".
+
+name: Similar boards
+run-name: Similar boards ${{ inputs.month }} seeds ${{ inputs.seed_pct }}%
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month whose classical zip to use, e.g. 2024-03"
+        required: true
+        default: "2024-03"
+      seed_pct:
+        description: "Percent of games whose positions are used as seeds"
+        required: true
+        default: "1"
+      parts:
+        description: "Machines searching at the same time (1-20)"
+        required: true
+        default: "20"
+      piece_pct:
+        description: "Percent of pieces that must be on the same squares"
+        required: true
+        default: "80"
+      attack_pct:
+        description: "Percent of attack pairs that must be the same"
+        required: true
+        default: "80"
+      max_list:
+        description: "Most similar positions listed per seed"
+        required: true
+        default: "100"
+      source_tag:
+        description: "Release holding classical_YYYY-MM.zip"
+        required: true
+        default: "classical"
+      release_tag:
+        description: "Release the result is added to"
+        required: true
+        default: "similar"
+
+permissions:
+  contents: read
+
+env:
+  SB_SEED_PCT: ${{ inputs.seed_pct }}
+  SB_PIECE_PCT: ${{ inputs.piece_pct }}
+  SB_ATTACK_PCT: ${{ inputs.attack_pct }}
+  SB_MAX_LIST: ${{ inputs.max_list }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    name: Check the settings
+    runs-on: ubuntu-latest
+    outputs:
+      parts_list: ${{ steps.plan.outputs.parts_list }}
+    steps:
+      - id: plan
+        env:
+          MONTH: ${{ inputs.month }}
+          PARTS: ${{ inputs.parts }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, sys
+          if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", os.environ["MONTH"].strip()):
+              sys.exit("month must look like 2024-03")
+          try:
+              n = int(os.environ["PARTS"])
+          except ValueError:
+              sys.exit("parts must be a whole number")
+          if not 1 <= n <= 20:
+              sys.exit("parts must be 1..20")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("parts_list=" + json.dumps(list(range(1, n + 1))) + "\n")
+          PY
+
+  prep:
+    name: Prepare positions and seeds
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess numpy
+      - name: Get the month's PGN
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          MONTH: ${{ inputs.month }}
+        run: |
+          gh release download "$TAG" --pattern "classical_${MONTH}.zip" --dir src
+          unzip -q "src/classical_${MONTH}.zip" -d src
+      - name: Prepare
+        env:
+          SB_MODE: prep
+          SB_PGN: src/classical_${{ inputs.month }}.pgn
+          SB_OUT_DIR: sb_prep
+        run: python similar_boards_001.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sb_prep
+          path: |
+            sb_prep/*.npz
+            sb_prep/*.txt.gz
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sb_prepstats
+          path: sb_prep/*_stats.json
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  part:
+    name: Search part ${{ matrix.part }}/${{ inputs.parts }}
+    needs: [plan, prep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: sb_prep
+          path: sb_prep
+      - name: Search from this part's seeds
+        env:
+          SB_MODE: part
+          SB_PREP_DIR: sb_prep
+          SB_PART: ${{ matrix.part }}
+          SB_PARTS: ${{ inputs.parts }}
+          SB_OUT_DIR: sb_parts
+        run: python similar_boards_001.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sb_part_${{ matrix.part }}
+          path: sb_parts/*
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  join:
+    name: Join parts and publish
+    needs: [plan, prep, part]
+    if: ${{ always() && needs.prep.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write               # needed to add the result to the release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sb_part_*
+          path: sb_in
+      - uses: actions/download-artifact@v4
+        with:
+          name: sb_prepstats
+          path: sb_in/prep
+      - name: Join
+        env:
+          SB_MODE: join
+          SB_IN_DIR: sb_in
+          SB_OUT_DIR: sb_out
+        run: python similar_boards_001.py
+      - name: Zip the result
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          cd sb_out
+          zip -q -9 "similar_${MONTH}.zip" "similar_seeds_${MONTH}.csv" "similar_pairs_${MONTH}.csv" "similar_${MONTH}_stats.txt"
+          ls -l
+      - name: Show the results on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for s in sb_out/*_stats.txt; do
+            echo "### $(basename "$s")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat "$s" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: similar_${{ inputs.month }}_run${{ github.run_id }}
+          path: sb_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+      - name: Add the result to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Similar positions" \
+              --notes "Similar (not identical) positions found from seed positions, one zip per month and settings. See the stats file inside each zip for the rules used."
+          for z in sb_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Check every part was joined
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          if grep -q "SOME PARTS MISSING" "sb_out/similar_${MONTH}_stats.txt"; then
+            echo "Some parts are missing. Press 'Re-run failed jobs' when the run has finished."
+            exit 1
+          fi
+          echo "all parts joined"
