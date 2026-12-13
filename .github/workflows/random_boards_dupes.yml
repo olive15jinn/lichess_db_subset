@@ -1,0 +1,117 @@
+# Random boards dupes (version for random_boards_dupes_001.py) - test run that
+# finds repeated positions in the Hugging Face dataset
+# lapp0/100M_random_chess_boards, entirely on GitHub's machine. Your laptop
+# only downloads the small result.
+#
+# To start: repository -> Actions tab -> "Random boards dupes" -> Run workflow,
+# fill in the boxes (or keep the defaults), press the green Run workflow button.
+#
+# What you get:
+#   - the stats and the top 30 positions on the run's Summary page
+#   - random_boards_dupes_<settings>.zip (the .csv + _stats.txt) under the
+#     run's Artifacts (kept 90 days) and added to the release "random-boards"
+#
+# Expected time: roughly 10-30 minutes (download ~4.5 GB, then DuckDB).
+
+name: Random boards dupes
+run-name: Random boards dupes count>=${{ inputs.min_count }} ply>=${{ inputs.min_ply }} pieces>=${{ inputs.min_pieces }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_count:
+        description: "Keep positions that appear at least this many times"
+        required: true
+        default: "4"
+      min_ply:
+        description: "Only count samplings at this ply or later"
+        required: true
+        default: "12"
+      min_pieces:
+        description: "Pieces per side, pawns included, at least"
+        required: true
+        default: "6"
+      release_tag:
+        description: "Release the result zip is added to"
+        required: true
+        default: "random-boards"
+
+permissions:
+  contents: write                   # needed to add the zip to the release
+
+jobs:
+  dupes:
+    name: Find repeated positions
+    runs-on: ubuntu-latest
+    timeout-minutes: 355            # GitHub's hard limit is 360 per job
+    steps:
+      - name: Get the script
+        uses: actions/checkout@v4
+
+      - name: Make disk space
+        # The data (4.5 GB) plus DuckDB's working tables need more room than a
+        # fresh machine has free; these preinstalled tools aren't used here.
+        run: |
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install duckdb huggingface_hub
+
+      - name: Find repeated positions
+        env:
+          RB_MIN_COUNT: ${{ inputs.min_count }}
+          RB_MIN_PLY: ${{ inputs.min_ply }}
+          RB_MIN_PIECES: ${{ inputs.min_pieces }}
+          RB_OUT_DIR: rb_out
+          RB_MEMORY: 12GB
+          PYTHONUNBUFFERED: "1"     # show progress lines as they happen
+        run: python random_boards_dupes_001.py
+
+      - name: Zip the result
+        run: |
+          cd rb_out
+          base=$(basename random_boards_dupes_*_stats.txt _stats.txt)
+          zip -q "$base.zip" "$base.csv" "${base}_stats.txt"
+          ls -l "$base.zip"
+
+      - name: Show the results on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for s in rb_out/*_stats.txt; do
+            echo "### $(basename "$s")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat "$s" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Save the result as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: random_boards_run${{ github.run_id }}
+          path: rb_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0      # the file is already a zip
+          overwrite: true
+
+      - name: Add the result to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Random boards repeated positions" \
+              --notes "Repeated positions found in huggingface.co/datasets/lapp0/100M_random_chess_boards. One zip per settings: the .csv plus a _stats.txt."
+          for z in rb_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
