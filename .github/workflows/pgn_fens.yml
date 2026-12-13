@@ -1,0 +1,205 @@
+# PGN to FENs (version for pgn_fens_001.py) - takes one month's
+# classical_YYYY-MM.zip from the "classical" release (no new Lichess download),
+# replays its games on PARTS GitHub machines at the same time, and joins the
+# results into one file of (game_id, moves_hash, ply, fen) rows with repeat
+# counts.
+#
+# To start: repository -> Actions tab -> "PGN to FENs" -> Run workflow,
+# fill in the boxes, press the green Run workflow button.
+#
+# What you get:
+#   - stats and the top 30 repeated positions on the run's Summary page
+#   - fens_YYYY-MM.zip (fens_YYYY-MM.parquet + fens_YYYY-MM_stats.txt) under
+#     the run's Artifacts (90 days) and added to the release "fens"
+# The part files are kept as artifacts for 14 days so the join can be re-run.
+# If a part fails: when the run has finished, press "Re-run failed jobs".
+
+name: PGN to FENs
+run-name: PGN to FENs ${{ inputs.month }} (${{ inputs.parts }} parts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month whose classical zip to use, e.g. 2024-03"
+        required: true
+        default: "2024-03"
+      parts:
+        description: "Machines working at the same time (1-20)"
+        required: true
+        default: "20"
+      source_tag:
+        description: "Release holding classical_YYYY-MM.zip"
+        required: true
+        default: "classical"
+      release_tag:
+        description: "Release the result is added to"
+        required: true
+        default: "fens"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Work out the parts
+    runs-on: ubuntu-latest
+    outputs:
+      parts_list: ${{ steps.plan.outputs.parts_list }}
+    steps:
+      - id: plan
+        env:
+          MONTH: ${{ inputs.month }}
+          PARTS: ${{ inputs.parts }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, sys
+          if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", os.environ["MONTH"].strip()):
+              sys.exit("month must look like 2024-03")
+          try:
+              n = int(os.environ["PARTS"])
+          except ValueError:
+              sys.exit("parts must be a whole number")
+          if not 1 <= n <= 20:
+              sys.exit("parts must be 1..20 (a free account runs at most 20 jobs at once)")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("parts_list=" + json.dumps(list(range(1, n + 1))) + "\n")
+          print(f"{n} part(s)")
+          PY
+
+  part:
+    name: FENs part ${{ matrix.part }}/${{ inputs.parts }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts_list) }}
+    steps:
+      - name: Get the script
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install chess pyarrow
+
+      - name: Get the month's PGN from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          MONTH: ${{ inputs.month }}
+        run: |
+          gh release download "$TAG" --pattern "classical_${MONTH}.zip" --dir src
+          unzip -q "src/classical_${MONTH}.zip" -d src
+          ls -l src
+
+      - name: Replay games and write FENs
+        env:
+          PF_PGN: src/classical_${{ inputs.month }}.pgn
+          PF_PART: ${{ matrix.part }}
+          PF_PARTS: ${{ inputs.parts }}
+          PF_OUT_DIR: pf_parts
+          PYTHONUNBUFFERED: "1"
+        run: python pgn_fens_001.py
+
+      - name: Save the part as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fens_part_${{ inputs.month }}_${{ matrix.part }}
+          path: pf_parts/*
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: true
+
+  join:
+    name: Join parts and publish
+    needs: [plan, part]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write               # needed to add the result to the release
+    steps:
+      - name: Get the script
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install duckdb
+
+      - name: Download the parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: fens_part_${{ inputs.month }}_*
+          path: pf_parts
+
+      - name: Join and count
+        env:
+          PF_JOIN_DIR: pf_parts
+          PF_OUT_DIR: pf_out
+          PYTHONUNBUFFERED: "1"
+        run: python pgn_fens_001.py
+
+      - name: Zip the result
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          cd pf_out
+          zip -q -0 "fens_${MONTH}.zip" "fens_${MONTH}.parquet" "fens_${MONTH}_stats.txt"
+          ls -l
+
+      - name: Show the results on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for s in pf_out/*_stats.txt; do
+            echo "### $(basename "$s")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat "$s" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Save the result as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fens_${{ inputs.month }}_run${{ github.run_id }}
+          path: pf_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+
+      - name: Add the result to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Positions from classical games" \
+              --notes "One zip per month: fens_YYYY-MM.parquet (game_id, moves_hash, ply, fen) + stats. Built from the classical release with pgn_fens_001.py."
+          for z in pf_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Check every part was joined
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          if grep -q "SOME PARTS MISSING" "pf_out/fens_${MONTH}_stats.txt"; then
+            echo "Some parts are missing. Press 'Re-run failed jobs' when the run has finished."
+            exit 1
+          fi
+          echo "all parts joined"
