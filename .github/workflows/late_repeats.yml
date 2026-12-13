@@ -1,0 +1,300 @@
+# Late repeats (version for late_repeats_001.py) - finds positions at ply 30+
+# that occur in 2+ games across many months of the "classical" release. Games
+# are replayed from the months' PGNs (no new Lichess download), in two passes
+# so that only small files move between jobs:
+#   1. hash   - one job per month: fingerprints of every late position
+#   2. find   - one job: fingerprints seen in 2+ games
+#   3. rows   - one job per month: full rows for just those positions
+#   4. final  - one job: the CSV + stats
+#
+# To start: repository -> Actions tab -> "Late repeats" -> Run workflow,
+# fill in the boxes (or keep the defaults), press the green Run workflow button.
+#
+# What you get:
+#   - stats and the top 30 positions on the run's Summary page
+#   - late_repeats_<first>_<last>.zip (the .csv + _stats.txt) under the run's
+#     Artifacts (90 days) and added to the release "repeats"
+# Working files between the steps are kept as artifacts for 3 days.
+# If a month fails: when the run has finished, press "Re-run failed jobs".
+# Months missing from the "classical" release are listed on the Summary page
+# and skipped.
+
+name: Late repeats
+run-name: Late repeats ${{ inputs.months }} ply>=${{ inputs.min_ply }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months: one (2024-03), a list (2024-03,2024-05) or a range (2020-01..2026-11)"
+        required: true
+        default: "2020-01..2026-11"
+      min_ply:
+        description: "Count positions at this ply or later"
+        required: true
+        default: "30"
+      min_games:
+        description: "A position must occur in at least this many games"
+        required: true
+        default: "2"
+      max_ids:
+        description: "Most game ids listed per position"
+        required: true
+        default: "100"
+      source_tag:
+        description: "Release holding the classical_YYYY-MM.zip files"
+        required: true
+        default: "classical"
+      release_tag:
+        description: "Release the result is added to"
+        required: true
+        default: "repeats"
+
+permissions:
+  contents: read
+
+env:
+  LR_MIN_PLY: ${{ inputs.min_ply }}
+  LR_MIN_GAMES: ${{ inputs.min_games }}
+  LR_MAX_IDS: ${{ inputs.max_ids }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    name: Work out the months
+    runs-on: ubuntu-latest
+    outputs:
+      months: ${{ steps.plan.outputs.months }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MONTHS: ${{ inputs.months }}
+          TAG: ${{ inputs.source_tag }}
+        run: |
+          gh release view "$TAG" --json assets --jq '.assets[].name' > assets.txt
+          python3 - <<'PY'
+          import os, re, json, sys
+          text = os.environ["MONTHS"].replace(" ", "")
+          months = []
+          for part in filter(None, text.split(",")):
+              a, b = part.split("..", 1) if ".." in part else (part, part)
+              for m in (a, b):
+                  if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m):
+                      sys.exit(f"'{m}' is not a month like 2024-03")
+              y, mo = int(a[:4]), int(a[5:])
+              while (y, mo) <= (int(b[:4]), int(b[5:])):
+                  months.append(f"{y:04d}-{mo:02d}")
+                  mo += 1
+                  if mo == 13:
+                      y, mo = y + 1, 1
+          months = sorted(set(months))
+          have = set(open("assets.txt").read().split())
+          found = [m for m in months if f"classical_{m}.zip" in have]
+          missing = [m for m in months if m not in found]
+          if not found:
+              sys.exit("none of those months are in the release")
+          if len(found) > 250:
+              sys.exit(f"{len(found)} months; at most 250 per run")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Months: {len(found)} found in the release\n")
+              f.write("Missing (skipped): " + (", ".join(missing) if missing else "none") + "\n")
+          print(f"{len(found)} months found; missing: {missing or 'none'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("months=" + json.dumps(found) + "\n")
+          PY
+
+  hash:
+    name: Pass 1 ${{ matrix.month }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        month: ${{ fromJSON(needs.plan.outputs.months) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess numpy
+      - name: Get the month's PGN
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          MONTH: ${{ matrix.month }}
+        run: |
+          gh release download "$TAG" --pattern "classical_${MONTH}.zip" --dir src
+          unzip -q "src/classical_${MONTH}.zip" -d src
+      - name: Fingerprint late positions
+        env:
+          LR_MODE: hash
+          LR_PGN: src/classical_${{ matrix.month }}.pgn
+          LR_OUT_DIR: lr_hash
+        run: python late_repeats_001.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lr_hash_${{ matrix.month }}
+          path: lr_hash/*.npy
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lr_hstat_${{ matrix.month }}
+          path: lr_hash/*_stats.json
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  find:
+    name: Find repeated fingerprints
+    needs: [plan, hash]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lr_hash_*
+          path: lr_hash
+      - name: Find
+        env:
+          LR_MODE: find
+          LR_IN_DIR: lr_hash
+          LR_OUT_DIR: lr_find
+        run: python late_repeats_001.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lr_find
+          path: lr_find/*
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  rows:
+    name: Pass 2 ${{ matrix.month }}
+    needs: [plan, find]
+    if: ${{ always() && needs.find.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        month: ${{ fromJSON(needs.plan.outputs.months) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: lr_find
+          path: lr_find
+      - name: Get the month's PGN
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          MONTH: ${{ matrix.month }}
+        run: |
+          gh release download "$TAG" --pattern "classical_${MONTH}.zip" --dir src
+          unzip -q "src/classical_${MONTH}.zip" -d src
+      - name: Rows for repeated positions
+        env:
+          LR_MODE: rows
+          LR_PGN: src/classical_${{ matrix.month }}.pgn
+          LR_REPEATED: lr_find/repeated.npy
+          LR_OUT_DIR: lr_rows
+        run: python late_repeats_001.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lr_rows_${{ matrix.month }}
+          path: lr_rows/*.csv
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  final:
+    name: Build the CSV and publish
+    needs: [plan, find, rows]
+    if: ${{ always() && needs.find.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write               # needed to add the result to the release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy duckdb
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lr_rows_*
+          path: lr_in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lr_hstat_*
+          path: lr_in
+      - uses: actions/download-artifact@v4
+        with:
+          name: lr_find
+          path: lr_in/find
+      - name: Build
+        env:
+          LR_MODE: final
+          LR_IN_DIR: lr_in
+          LR_OUT_DIR: lr_out
+        run: |
+          rm -f lr_in/find/repeated.npy
+          python late_repeats_001.py
+      - name: Zip the result
+        run: |
+          cd lr_out
+          base=$(basename late_repeats_*_stats.txt _stats.txt)
+          zip -q -9 "$base.zip" "$base.csv" "${base}_stats.txt"
+          ls -l
+      - name: Show the results on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for s in lr_out/*_stats.txt; do
+            echo "### $(basename "$s")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat "$s" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: late_repeats_run${{ github.run_id }}
+          path: lr_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+      - name: Add the result to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Repeated late positions" \
+              --notes "Positions at ply 30+ found in 2+ games of the classical extracts. CSV: fen, game_count, low_ply, high_ply, game_ids (Lichess ids, up to 100)."
+          for z in lr_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
