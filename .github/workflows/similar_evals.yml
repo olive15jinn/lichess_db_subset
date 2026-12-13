@@ -1,0 +1,234 @@
+# Similar evals (version for similar_evals_001.py) - adds Stockfish scores to
+# an existing similar-boards result (similar_YYYY-MM.zip in the "similar"
+# release) and marks which similar pairs also have similar scores. The
+# similarity search itself is not re-run.
+#   1. part  - PARTS jobs at once: each scores its share of the distinct
+#              positions with Stockfish (fixed depth)
+#   2. join  - one job: adds the scores to the pairs and seeds CSVs, publishes
+#
+# To start: repository -> Actions tab -> "Similar evals" -> Run workflow,
+# fill in the boxes (or keep the defaults), press the green Run workflow button.
+#
+# What you get:
+#   - stats and the top 30 seeds on the run's Summary page
+#   - similar_eval_YYYY-MM_dNN.zip (similar_eval_pairs_YYYY-MM.csv,
+#     similar_eval_seeds_YYYY-MM.csv, similar_eval_YYYY-MM_stats.txt) under the
+#     run's Artifacts (90 days) and added to the release "similar"
+# If a part fails: when the run has finished, press "Re-run failed jobs".
+
+name: Similar evals
+run-name: Similar evals ${{ inputs.month }} depth ${{ inputs.depth }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month of the similar_YYYY-MM.zip to score, e.g. 2024-03"
+        required: true
+        default: "2024-03"
+      depth:
+        description: "Stockfish depth in plies (16 = about 8 moves each side)"
+        required: true
+        default: "16"
+      max_nodes:
+        description: "Safety cap: stop a position after this many nodes"
+        required: true
+        default: "5000000"
+      cp_diff:
+        description: "Scores within this many centipawns count as similar"
+        required: true
+        default: "50"
+      parts:
+        description: "Machines scoring at the same time (1-20)"
+        required: true
+        default: "20"
+      source_tag:
+        description: "Release holding similar_YYYY-MM.zip (the result is added here too)"
+        required: true
+        default: "similar"
+
+permissions:
+  contents: read
+
+env:
+  SE_DEPTH: ${{ inputs.depth }}
+  SE_MAX_NODES: ${{ inputs.max_nodes }}
+  SE_CP_DIFF: ${{ inputs.cp_diff }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    name: Check the settings
+    runs-on: ubuntu-latest
+    outputs:
+      parts_list: ${{ steps.plan.outputs.parts_list }}
+    steps:
+      - id: plan
+        env:
+          MONTH: ${{ inputs.month }}
+          PARTS: ${{ inputs.parts }}
+          DEPTH: ${{ inputs.depth }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, sys
+          if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", os.environ["MONTH"].strip()):
+              sys.exit("month must look like 2024-03")
+          try:
+              n, d = int(os.environ["PARTS"]), int(os.environ["DEPTH"])
+          except ValueError:
+              sys.exit("parts and depth must be whole numbers")
+          if not 1 <= n <= 20:
+              sys.exit("parts must be 1..20")
+          if not 1 <= d <= 40:
+              sys.exit("depth must be 1..40")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("parts_list=" + json.dumps(list(range(1, n + 1))) + "\n")
+          PY
+
+  part:
+    name: Score part ${{ matrix.part }}/${{ inputs.parts }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess
+      - name: Get the similar-boards result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          MONTH: ${{ inputs.month }}
+        run: |
+          gh release download "$TAG" --pattern "similar_${MONTH}.zip" --dir src
+          unzip -q "src/similar_${MONTH}.zip" -d src
+          ls -l src
+      - name: Install Stockfish (official release, else Ubuntu's package)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p sf
+          if gh release download --repo official-stockfish/Stockfish --pattern "*ubuntu*x86-64*" --dir sf; then
+            for t in sf/*.tar sf/*.tar.gz sf/*.zip; do
+              [ -f "$t" ] || continue
+              case "$t" in
+                *.zip) unzip -q -o "$t" -d sf ;;
+                *) tar -xf "$t" -C sf ;;
+              esac
+            done
+          fi
+          SF=""
+          for f in $(find sf -type f -name 'stockfish*' ! -name '*.tar*' ! -name '*.zip' | sort); do
+            chmod +x "$f"
+            if echo quit | "$f" > /dev/null 2>&1; then SF="$f"; break; fi
+          done
+          if [ -z "$SF" ]; then
+            echo "official release not usable - installing Ubuntu's stockfish package"
+            sudo apt-get update -q && sudo apt-get install -y -q stockfish
+            SF=/usr/games/stockfish
+          fi
+          echo "SE_STOCKFISH=$(realpath "$SF")" >> "$GITHUB_ENV"
+          echo quit | "$SF" | head -1
+      - name: Score this part's positions
+        env:
+          SE_MODE: part
+          SE_IN_DIR: src
+          SE_PART: ${{ matrix.part }}
+          SE_PARTS: ${{ inputs.parts }}
+          SE_OUT_DIR: se_parts
+        run: python similar_evals_001.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: se_part_${{ matrix.part }}
+          path: se_parts/*
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  join:
+    name: Join scores and publish
+    needs: [plan, part]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write               # needed to add the result to the release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chess
+      - name: Get the similar-boards result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          MONTH: ${{ inputs.month }}
+        run: |
+          gh release download "$TAG" --pattern "similar_${MONTH}.zip" --dir src
+          unzip -q "src/similar_${MONTH}.zip" -d src
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: se_part_*
+          path: se_parts
+      - name: Join
+        env:
+          SE_MODE: join
+          SE_IN_DIR: src
+          SE_PARTS_DIR: se_parts
+          SE_OUT_DIR: se_out
+        run: python similar_evals_001.py
+      - name: Zip the result
+        env:
+          MONTH: ${{ inputs.month }}
+          DEPTH: ${{ inputs.depth }}
+        run: |
+          cd se_out
+          zip -q -9 "similar_eval_${MONTH}_d${DEPTH}.zip" "similar_eval_pairs_${MONTH}.csv" \
+            "similar_eval_seeds_${MONTH}.csv" "similar_eval_${MONTH}_stats.txt"
+          ls -l
+      - name: Show the results on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for s in se_out/*_stats.txt; do
+            echo "### $(basename "$s")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat "$s" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: similar_eval_${{ inputs.month }}_run${{ github.run_id }}
+          path: se_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+      - name: Add the result to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+        run: |
+          for z in se_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Check every part was joined
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          if grep -q "SOME PARTS MISSING" "se_out/similar_eval_${MONTH}_stats.txt"; then
+            echo "Some parts are missing. Press 'Re-run failed jobs' when the run has finished."
+            exit 1
+          fi
+          echo "all parts joined"
