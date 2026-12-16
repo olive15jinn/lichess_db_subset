@@ -215,6 +215,10 @@ jobs:
           for f in ps_months.txt ps_counts.tsv; do
             if [ -f "reuse_unz/$f" ]; then cp "reuse_unz/$f" "$f"; fi
           done
+          # zips from workflow 002 used the old names months.txt / counts.tsv
+          if [ ! -f ps_months.txt ] && [ -f reuse_unz/months.txt ]; then cp reuse_unz/months.txt ps_months.txt; fi
+          if [ ! -f ps_counts.tsv ] && [ -f reuse_unz/counts.tsv ]; then cp reuse_unz/counts.tsv ps_counts.tsv; fi
+          if [ ! -f ps_months.txt ]; then echo "no month list in $REUSE"; exit 1; fi
           ls matches | head
           echo "Re-using **$REUSE** (no new search)" >> "$GITHUB_STEP_SUMMARY"
 
