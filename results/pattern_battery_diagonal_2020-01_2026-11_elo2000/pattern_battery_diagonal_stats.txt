@@ -1,0 +1,121 @@
+pattern_search_002.py  2026-12-16 08:12:14
+Pattern: battery_diagonal
+Header filters: title any, min Elo 2000
+Months: 2020-01 .. 2026-11 (83)
+
+Games searched by CQLi:        9,301,915
+Games CQLi matched:            2,764
+  passing header filters:      326
+  confirmed by Python rules:   232   <- in pattern_battery_diagonal.csv
+
+Confirmed games by total pieces (emptiest position per game):
+  16: 3, 17: 21, 18: 19, 19: 92, 20: 97
+
+Per month (games searched | CQLi matches | confirmed | CQLi seconds):
+  2020-01:  240,577 |     77 |      6 |    5.5
+  2020-02:  249,268 |     58 |      5 |    5.6
+  2020-03:  321,055 |     93 |      8 |    7.3
+  2020-04:  196,106 |     47 |      6 |    4.4
+  2020-05:  164,982 |     47 |      3 |    3.8
+  2020-06:  138,786 |     43 |      1 |    3.2
+  2020-07:  138,340 |     41 |      4 |    3.2
+  2020-08:  123,287 |     41 |      1 |    2.9
+  2020-09:  106,615 |     19 |      1 |    2.5
+  2020-10:  114,941 |     43 |      2 |    2.8
+  2020-11:  126,617 |     38 |      1 |    2.9
+  2020-12:  138,724 |     46 |      3 |    3.2
+  2021-01:  157,670 |     46 |      5 |    3.7
+  2021-02:  143,069 |     40 |      6 |    3.4
+  2021-03:  146,939 |     31 |      2 |    3.4
+  2021-04:  144,117 |     52 |      0 |    3.4
+  2021-05:  146,894 |     39 |      6 |    3.4
+  2021-06:  131,030 |     18 |      3 |    3.1
+  2021-07:  138,534 |     42 |      2 |    3.2
+  2021-08:  136,789 |     51 |      3 |    3.2
+  2021-09:  125,778 |     45 |      3 |    3.0
+  2021-10:  125,985 |     33 |      3 |    3.0
+  2021-11:  121,847 |     27 |      3 |    2.9
+  2021-12:  133,599 |     40 |      3 |    3.1
+  2022-01:  129,623 |     35 |      3 |    3.1
+  2022-02:  108,498 |     41 |      3 |    2.5
+  2022-03:  104,634 |     32 |      7 |    2.5
+  2022-04:  102,128 |     36 |      2 |    2.5
+  2022-05:  102,712 |     30 |      2 |    2.4
+  2022-06:  103,754 |     31 |      1 |    2.5
+  2022-07:  111,810 |     42 |      7 |    2.6
+  2022-08:  104,267 |     39 |      3 |    2.5
+  2022-09:   94,460 |     28 |      0 |    2.2
+  2022-10:   93,043 |     36 |      5 |    2.2
+  2022-11:   96,065 |     34 |      1 |    2.3
+  2022-12:   97,589 |     28 |      5 |    2.3
+  2023-01:  104,986 |     33 |      3 |    2.5
+  2023-02:  100,386 |     31 |      2 |    2.4
+  2023-03:  112,598 |     45 |      0 |    2.7
+  2023-04:  104,187 |     30 |      2 |    2.4
+  2023-05:  107,918 |     29 |      0 |    2.5
+  2023-06:  101,901 |     25 |      2 |    2.4
+  2023-07:  102,135 |     30 |      0 |    2.5
+  2023-08:  101,732 |     32 |      4 |    2.4
+  2023-09:   93,451 |     24 |      4 |    2.2
+  2023-10:   94,132 |     34 |      5 |    2.2
+  2023-11:   96,215 |     36 |      4 |    2.3
+  2023-12:   99,231 |     31 |      3 |    2.3
+  2024-01:  104,256 |     17 |      1 |    2.5
+  2024-02:   94,186 |     28 |      0 |    2.3
+  2024-03:   99,940 |     28 |      4 |    2.4
+  2024-04:   91,511 |     24 |      4 |    2.2
+  2024-05:   99,128 |     31 |      4 |    2.4
+  2024-06:   89,496 |     25 |      4 |    2.1
+  2024-07:   87,070 |     34 |      9 |    2.1
+  2024-08:   92,189 |     26 |      0 |    2.2
+  2024-09:   83,281 |     35 |      3 |    2.0
+  2024-10:   87,816 |     13 |      2 |    2.1
+  2024-11:   92,938 |     33 |      2 |    2.2
+  2024-12:   96,091 |     29 |      2 |    2.3
+  2025-01:  100,255 |     31 |      1 |    2.4
+  2025-02:   87,748 |     25 |      1 |    2.1
+  2025-03:   90,114 |     29 |      1 |    2.1
+  2025-04:   85,739 |     30 |      6 |    2.0
+  2025-05:   93,052 |     31 |      1 |    2.2
+  2025-06:   86,384 |     30 |      3 |    2.1
+  2025-07:   89,994 |     28 |      3 |    2.2
+  2025-08:   89,714 |     23 |      0 |    2.1
+  2025-09:   80,016 |     20 |      2 |    1.9
+  2025-10:   88,038 |     26 |      1 |    2.1
+  2025-11:   88,955 |     32 |      0 |    2.2
+  2025-12:   89,921 |     28 |      5 |    2.2
+  2026-01:   93,252 |     21 |      3 |    2.3
+  2026-02:   77,664 |     24 |      3 |    1.9
+  2026-03:   82,712 |     19 |      1 |    2.0
+  2026-04:   84,776 |     20 |      2 |    2.1
+  2026-05:   88,538 |     28 |      3 |    2.1
+  2026-06:   83,057 |     18 |      1 |    2.0
+  2026-07:   84,041 |     23 |      4 |    2.0
+  2026-08:   86,580 |     17 |      2 |    2.1
+  2026-09:   82,998 |     35 |      4 |    2.0
+  2026-10:   85,789 |     26 |      0 |    2.0
+  2026-11:   85,672 |     28 |      2 |    2.1
+
+Top 20 (pictured on 5 sheet(s), pattern_battery_diagonal_top_01.png ...; 4 boards per sheet):
+  1. 16 pieces (8 W, 8 B)  2020-10  move 39  Black to move  White won  https://lichess.org/u4ZpL026  6k1/p2r1p1p/1p1P1Rp1/2p5/3Q4/P5P1/7P/5R1K b - - 0 39
+  2. 16 pieces (8 W, 8 B)  2022-02  move 25  White to move  Black won  https://lichess.org/JR0Ibusk  4r1k1/p4Rpp/1p6/2p5/2P5/P3r3/1P4PP/5RK1 w - - 0 26
+  3. 16 pieces (8 W, 8 B)  2026-08  move 46  Black to move  White won  https://lichess.org/cjj7Xcpk  6k1/p5pp/1p1N1P2/2pP4/r1P3r1/8/5RB1/5RK1 b - - 0 46
+  4. 17 pieces (8 W, 9 B)  2020-03  move 22  Black to move  Black won  https://lichess.org/Cjq3cKLb  r5k1/pp3p1p/2p2R2/3p4/8/1P5P/P1P1r1P1/5RK1 b - - 2 22
+  5. 17 pieces (8 W, 9 B)  2020-04  move 31  Black to move  White won  https://lichess.org/Qezd3EDT  4r1k1/1p1P1Rpp/2p5/3p4/3r2PB/1q2P2P/5RK1/8 b - - 0 31
+  6. 17 pieces (8 W, 9 B)  2021-01  move 30  Black to move  Draw  https://lichess.org/2DQtvdDn  6k1/1p1b1p1p/2p5/p2p4/P4R2/1B5P/1qP3PK/5R2 b - - 0 30
+  7. 17 pieces (8 W, 9 B)  2021-02  move 36  Black to move  Black won  https://lichess.org/afXsqTSA  4r1k1/p4pp1/1p1r4/2pp3R/5P2/4PK2/PP3P2/7R b - - 1 36
+  8. 17 pieces (8 W, 9 B)  2021-07  move 26  Black to move  Draw  https://lichess.org/QetlOHq4  5rk1/p5pp/1p6/2p1P3/3r1Pb1/8/P4RBP/5R1K b - - 1 26
+  9. 17 pieces (8 W, 9 B)  2021-08  move 30  Black to move  Black won  https://lichess.org/1FC6B8y7  q4b1k/p4p1p/1p3Pp1/2p3R1/8/3P4/PPP3R1/7K b - - 0 30
+  10. 17 pieces (8 W, 9 B)  2021-09  move 28  Black to move  White won  https://lichess.org/LxmiwVXX  3r1r1k/p2Q1Rpp/1p6/2b1p3/2P5/7P/P5P1/5R1K b - - 3 28
+  11. 17 pieces (8 W, 9 B)  2021-12  move 31  Black to move  Black won  https://lichess.org/bNHzdTy2  3r2k1/p3rp1p/1p3Rp1/2p5/P7/3P1RP1/1P5P/6K1 b - - 0 31
+  12. 17 pieces (9 W, 8 B)  2022-01  move 28  White to move  Black won  https://lichess.org/M6vKUVm0  1r2r1k1/p5pp/1p6/2p2R2/2P2R2/P5P1/1P3P1P/6K1 w - - 1 29
+  13. 17 pieces (8 W, 9 B)  2022-03  move 26  Black to move  Draw  https://lichess.org/yIqOGSvQ  4rrk1/p4pp1/1p5N/2p1n3/P7/5R1P/6P1/2B2RK1 b - - 0 26
+  14. 17 pieces (8 W, 9 B)  2022-03  move 28  Black to move  Black won  https://lichess.org/z4JC1uGW  6k1/p5pp/bp2p3/2b5/2P2R2/7P/PP1r1RP1/6K1 b - - 1 28
+  15. 17 pieces (8 W, 9 B)  2023-01  move 23  White to move  White won  https://lichess.org/mHN28XiC  r5k1/p4pp1/1p5p/2p2R2/4r3/7P/PPP3P1/5R1K w - - 0 24
+  16. 17 pieces (8 W, 9 B)  2023-08  move 37  Black to move  Black won  https://lichess.org/TQjO1aeh  1B4k1/1p3pp1/p1p4p/3p4/N2P4/P3q3/1P3RK1/5R2 b - - 0 37
+  17. 17 pieces (8 W, 9 B)  2023-09  move 31  White to move  Black won  https://lichess.org/TeH3V2Lc  5rk1/1p4pp/2p5/3p4/p5R1/P5RP/1P3PP1/4r1K1 w - - 0 32
+  18. 17 pieces (8 W, 9 B)  2024-03  move 22  Black to move  Draw  https://lichess.org/2QVoBRRg  r5kr/pp4pp/2p5/3p4/6R1/5P2/PP3P1P/3K2R1 b - - 3 22
+  19. 17 pieces (9 W, 8 B)  2024-04  move 26  Black to move  Draw  https://lichess.org/TQdEOBUo  1r4k1/p2r1p1p/1p1PB3/2p5/5R2/1P6/P5PP/5RK1 b - - 0 26
+  20. 17 pieces (8 W, 9 B)  2024-11  move 40  Black to move  Black won  https://lichess.org/AHP6ka8z  6k1/1p3rpp/p1p5/P1Pp2PP/3PbR2/8/8/5RK1 b - - 3 40
+
+Python pass: 7.5 s

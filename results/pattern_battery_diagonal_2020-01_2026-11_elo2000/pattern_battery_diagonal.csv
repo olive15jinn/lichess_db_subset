@@ -1,0 +1,233 @@
+rank,month,game_id,ply,move,total,white_n,black_n,fen,white,white_elo,white_title,black,black_elo,black_title,result,opening,url
+1,2020-10,u4ZpL026,77,39,16,8,8,6k1/p2r1p1p/1p1P1Rp1/2p5/3Q4/P5P1/7P/5R1K b - - 0 39,bossans2003,2125,,smurf321,2006,,1-0,Caro-Kann Defense: Classical Variation,https://lichess.org/u4ZpL026
+2,2022-02,JR0Ibusk,50,25,16,8,8,4r1k1/p4Rpp/1p6/2p5/2P5/P3r3/1P4PP/5RK1 w - - 0 26,MCVajedrez,2246,,hhornung,2243,,0-1,Nimzo-Indian Defense: Fischer Variation,https://lichess.org/JR0Ibusk
+3,2026-08,cjj7Xcpk,91,46,16,8,8,6k1/p5pp/1p1N1P2/2pP4/r1P3r1/8/5RB1/5RK1 b - - 0 46,SingaPutih_KCI,2169,,dathsa,2049,,1-0,Nimzo-Indian Defense,https://lichess.org/cjj7Xcpk
+4,2020-03,Cjq3cKLb,43,22,17,8,9,r5k1/pp3p1p/2p2R2/3p4/8/1P5P/P1P1r1P1/5RK1 b - - 2 22,Narmandakh-Khuvsgul,2009,,alexx1954,2167,,0-1,Queen's Pawn Game,https://lichess.org/Cjq3cKLb
+5,2020-04,Qezd3EDT,61,31,17,8,9,4r1k1/1p1P1Rpp/2p5/3p4/3r2PB/1q2P2P/5RK1/8 b - - 0 31,bassemkbeli1977,2059,,dzagar,2196,,1-0,English Opening: Agincourt Defense,https://lichess.org/Qezd3EDT
+6,2021-01,2DQtvdDn,59,30,17,8,9,6k1/1p1b1p1p/2p5/p2p4/P4R2/1B5P/1qP3PK/5R2 b - - 0 30,rdursun,2105,,Cee-Bee,2248,,1/2-1/2,Pirc Defense,https://lichess.org/2DQtvdDn
+7,2021-02,afXsqTSA,71,36,17,8,9,4r1k1/p4pp1/1p1r4/2pp3R/5P2/4PK2/PP3P2/7R b - - 1 36,Mephisto_59,2033,,skynight,2076,,0-1,Queen's Gambit Declined: Traditional Variation,https://lichess.org/afXsqTSA
+8,2021-07,QetlOHq4,51,26,17,8,9,5rk1/p5pp/1p6/2p1P3/3r1Pb1/8/P4RBP/5R1K b - - 1 26,Brap69,2078,,dfdez,2104,,1/2-1/2,Dutch Defense: Rubinstein Variation,https://lichess.org/QetlOHq4
+9,2021-08,1FC6B8y7,59,30,17,8,9,q4b1k/p4p1p/1p3Pp1/2p3R1/8/3P4/PPP3R1/7K b - - 0 30,Ti22,2050,,Katzinka,2185,,0-1,"Sicilian Defense: Closed, Korchnoi Defense",https://lichess.org/1FC6B8y7
+10,2021-09,LxmiwVXX,55,28,17,8,9,3r1r1k/p2Q1Rpp/1p6/2b1p3/2P5/7P/P5P1/5R1K b - - 3 28,mhamadmahmod,2025,,Danirosi1960,2000,,1-0,Scandinavian Defense: Mieses-Kotroc Variation,https://lichess.org/LxmiwVXX
+11,2021-12,bNHzdTy2,61,31,17,8,9,3r2k1/p3rp1p/1p3Rp1/2p5/P7/3P1RP1/1P5P/6K1 b - - 0 31,Budul,2181,,nikola64,2101,,0-1,English Opening: Symmetrical Variation,https://lichess.org/bNHzdTy2
+12,2022-01,M6vKUVm0,56,28,17,9,8,1r2r1k1/p5pp/1p6/2p2R2/2P2R2/P5P1/1P3P1P/6K1 w - - 1 29,LittleBrainiac,2130,,Ivan_Pelisov,2109,,0-1,"French Defense: Winawer Variation, Alekhine-Maróczy Gambit",https://lichess.org/M6vKUVm0
+13,2022-03,yIqOGSvQ,51,26,17,8,9,4rrk1/p4pp1/1p5N/2p1n3/P7/5R1P/6P1/2B2RK1 b - - 0 26,Chikodzi,2020,,p-g-2005,2043,,1/2-1/2,Nimzo-Indian Defense,https://lichess.org/yIqOGSvQ
+14,2022-03,z4JC1uGW,55,28,17,8,9,6k1/p5pp/bp2p3/2b5/2P2R2/7P/PP1r1RP1/6K1 b - - 1 28,ADSK-POWER,2287,,evidencebased,2372,,0-1,"Sicilian Defense: Alapin Variation, Smith-Morra Declined",https://lichess.org/z4JC1uGW
+15,2023-01,mHN28XiC,46,23,17,8,9,r5k1/p4pp1/1p5p/2p2R2/4r3/7P/PPP3P1/5R1K w - - 0 24,VAA63,2109,,cn_25,2026,,1-0,Indian Defense,https://lichess.org/mHN28XiC
+16,2023-08,TQjO1aeh,73,37,17,8,9,1B4k1/1p3pp1/p1p4p/3p4/N2P4/P3q3/1P3RK1/5R2 b - - 0 37,rapunmel323,2043,,HARRY_the_AXE,2200,,0-1,"Queen's Gambit Declined: Exchange Variation, Positional Variation",https://lichess.org/TQjO1aeh
+17,2023-09,TeH3V2Lc,62,31,17,8,9,5rk1/1p4pp/2p5/3p4/p5R1/P5RP/1P3PP1/4r1K1 w - - 0 32,opa2022,2060,,Artem_3000,2177,,0-1,"Slav Defense: Quiet Variation, Schallopp Defense",https://lichess.org/TeH3V2Lc
+18,2024-03,2QVoBRRg,43,22,17,8,9,r5kr/pp4pp/2p5/3p4/6R1/5P2/PP3P1P/3K2R1 b - - 3 22,Oleg_1986,2106,,thor_odean,2103,,1/2-1/2,Scotch Game: Haxo Gambit,https://lichess.org/2QVoBRRg
+19,2024-04,TQdEOBUo,51,26,17,9,8,1r4k1/p2r1p1p/1p1PB3/2p5/5R2/1P6/P5PP/5RK1 b - - 0 26,Professor_Reality,2033,,wardjee,2085,,1/2-1/2,"Italian Game: Classical Variation, Center Attack",https://lichess.org/TQdEOBUo
+20,2024-11,AHP6ka8z,79,40,17,8,9,6k1/1p3rpp/p1p5/P1Pp2PP/3PbR2/8/8/5RK1 b - - 3 40,sattelite5,2038,,Masanto89,2018,,0-1,Scotch Game: Göring Gambit,https://lichess.org/AHP6ka8z
+21,2025-03,RWt3E82H,56,28,17,8,9,5r1k/p4p1p/1p2pP2/2p1P3/2nP2R1/8/P4K1P/6R1 w - - 0 29,Andreas_11,2119,,grendel_2013,2125,,1-0,Nimzo-Indian Defense: Kmoch Variation,https://lichess.org/RWt3E82H
+22,2025-09,hSNLJx2U,59,30,17,8,9,4r1k1/1p2r1pp/2p5/p2p2P1/P7/1PPP4/3K1R2/5R2 b - - 2 30,bulmacadabul,2101,,dmrgn155,2060,,1-0,Bird Opening: Dutch Variation,https://lichess.org/hSNLJx2U
+23,2025-12,Z07Mta6M,79,40,17,8,9,4rnk1/p4pp1/1p6/1PpN4/P1P1r2R/6P1/6K1/7R b - - 5 40,AmolMav,2335,,boroom,2041,,0-1,Scandinavian Defense: Mieses-Kotroc Variation,https://lichess.org/Z07Mta6M
+24,2026-02,SbqeXM5M,51,26,17,8,9,6k1/pp3Rpp/2p5/3pN3/q2Pn1P1/4K3/P5P1/5R2 b - - 1 26,Nakaschuk1,2058,,ilhamiak,2178,,0-1,Semi-Slav Defense: Accelerated Move Order,https://lichess.org/SbqeXM5M
+25,2020-01,6ZtiOZLz,51,26,18,9,9,4r2k/p5pp/1p6/2p1q3/P1Q5/2P1PR2/3r2PP/5RK1 b - - 3 26,Grandpaaaa,2067,,htsenher,2209,,1-0,Queen's Pawn Game,https://lichess.org/6ZtiOZLz
+26,2020-09,vKL8Kbxu,72,36,18,9,9,5rk1/p4p1p/1p4p1/2p1b3/P3P3/1PP2R1P/6P1/5R1K w - - 0 37,magnusotuedon2,2123,,Rookie1243,2138,,1-0,Sicilian Defense,https://lichess.org/vKL8Kbxu
+27,2020-12,j1UD9p0f,51,26,18,9,9,r5k1/pp3p1p/2p3r1/3pPR2/3P4/2P5/P5PP/5RK1 b - - 0 26,ehsan333,2027,,alex2037,2116,,1/2-1/2,Queen's Gambit Declined: Harrwitz Attack,https://lichess.org/j1UD9p0f
+28,2021-05,DkcNgVe5,57,29,18,9,9,4r1rk/p5pp/1p3q2/2pQ2R1/3P3P/2P5/PP6/2K3R1 b - - 0 29,Mtl-Hammer-Headed,2044,,The_GovernorX,2315,,0-1,Bishop's Opening: Boden-Kieseritzky Gambit,https://lichess.org/DkcNgVe5
+29,2021-05,EvGtz7R9,59,30,18,9,9,7k/p1r3pp/1p2b3/2p1Pp2/5R2/3P3P/PP4P1/5R1K b - - 1 30,Jamigo123,2212,,apodurmaz1,2251,,1-0,Sicilian Defense: Four Knights Variation,https://lichess.org/EvGtz7R9
+30,2021-05,dgItckU9,51,26,18,9,9,5rk1/1p4pp/p1p5/3p1P2/3P1R2/P2r4/1P4PP/5RK1 b - - 0 26,I_Dan,2022,,Josemariachess,2022,,1/2-1/2,Scandinavian Defense: Modern Variation,https://lichess.org/dgItckU9
+31,2021-06,Eyxsmp7V,55,28,18,9,9,4r1k1/pp4pp/2p3q1/3p4/3N1R2/2P1P3/PP4B1/5RK1 b - - 5 28,Alphha,2041,,metoo1,2093,,1/2-1/2,Queen's Pawn Game: Mason Variation,https://lichess.org/Eyxsmp7V
+32,2022-03,HMcEXdBv,51,26,18,9,9,5rk1/pp3rpp/2p5/3p1P2/6P1/1P1P3P/1P3R2/5RK1 b - - 2 26,umbabarauma,2029,,Bovenaards,2112,,1/2-1/2,Italian Game: Giuoco Pianissimo,https://lichess.org/HMcEXdBv
+33,2022-03,vdXQQKFN,55,28,18,9,9,5rk1/1p4pp/p1p5/3bnP2/5R2/1P6/P5PP/1B3RK1 b - - 1 28,GSheahan,2073,,bantyhalder,2076,,1-0,"Indian Defense: Budapest Defense, Adler Variation",https://lichess.org/vdXQQKFN
+34,2022-06,0JghLKil,37,19,18,9,9,r4rk1/p4p1p/1p2Q1p1/2p5/8/1P6/P1P2PRP/1K4R1 b - - 0 19,ARandomChessPlayer95,2132,,DyadyaVladya,2009,,0-1,Scotch Game,https://lichess.org/0JghLKil
+35,2023-02,SYzbUHqN,57,29,18,9,9,4r1k1/1p3pp1/2p2n2/3pN3/1P1P4/2P2R1P/r5P1/5RK1 b - - 2 29,gghjk,2317,,mohsenms,2443,,0-1,French Defense: Exchange Variation,https://lichess.org/SYzbUHqN
+36,2023-02,rhnhRrqm,57,29,18,9,9,4r1k1/p5pp/1p1r1q2/2p2P2/8/1P3R2/P1Q3PP/5R1K b - - 2 29,VladimirNolletov50,2108,,AlexanderMitrofanov,2264,,1-0,"Queen's Gambit Declined: Orthodox Defense, Classical Variation",https://lichess.org/rhnhRrqm
+37,2024-03,0LM4u4Wz,53,27,18,9,9,4r1k1/pp4pp/2p5/3p3P/3P4/5qN1/PPP3R1/1K4R1 b - - 2 27,Choc_Bear,2053,,chupachichi5,2024,,0-1,French Defense: Knight Variation,https://lichess.org/0LM4u4Wz
+38,2024-06,4k9hOm7S,54,27,18,9,9,4r1k1/p5pp/1p3q2/2p2P2/4r3/2P1Q2P/PP3R1K/5R2 w - - 0 28,tankpawn,2101,,Fachrian_Kalteng,2131,,1/2-1/2,Sicilian Defense: Closed,https://lichess.org/4k9hOm7S
+39,2025-04,LP8ucGgh,45,23,18,9,9,r5k1/pp4pp/2p5/2Pp4/6B1/4q3/PP3RPP/5RK1 b - - 0 23,erphy,2261,,Roman1980,2166,,1-0,Dutch Defense: Queen's Knight Variation,https://lichess.org/LP8ucGgh
+40,2025-06,9SmjQRS4,47,24,18,9,9,2r3k1/p4p1p/1pN3p1/1PbQ4/8/4q3/P4RPP/5RK1 b - - 1 24,santy_sl,2158,,lanyangyangg,2162,,1-0,Indian Defense: Spielmann-Indian,https://lichess.org/9SmjQRS4
+41,2026-05,JCVuH5eM,59,30,18,9,9,4r1k1/1p3pp1/2p5/3p4/1P1P1P1p/P1Q1PKRq/8/6R1 b - - 0 30,Mrcius,2006,,alien_from_the_moon,2211,,0-1,Queen's Gambit Declined,https://lichess.org/JCVuH5eM
+42,2026-07,S0vIAuYZ,41,21,18,9,9,5rk1/pp4pp/2p2r2/3p4/5P2/5R1P/PPP3P1/2K2R2 b - - 3 21,JohanCloes,2107,,Betins,2105,,0-1,Latvian Gambit: Mlotkowski Variation,https://lichess.org/S0vIAuYZ
+43,2026-09,pl1iI66l,71,36,18,9,9,7k/p2P1prp/1pn1rR2/2p5/6P1/P2B1R1P/1P5K/8 b - - 2 36,Victorz1967,2034,,BeniTo_camelooChess,2004,,1/2-1/2,Amar Opening,https://lichess.org/pl1iI66l
+44,2020-01,LMiQVGrT,47,24,19,9,10,4r1k1/pp3p1p/2p1r1p1/3pP3/5PP1/7R/P1P2KP1/7R b - - 2 24,TNT2,2101,,zfrdnc25,2182,,1-0,"Russian Game: Modern Attack, Symmetrical Variation",https://lichess.org/LMiQVGrT
+45,2020-01,PJTiGWmX,47,24,19,9,10,r5rk/p4p1p/1p3pq1/2p2R2/8/3P3Q/P1P3PP/5R1K b - - 9 24,KaVa-ru,2025,,AlexSh_95,2110,,1/2-1/2,Sicilian Defense: McDonnell Attack,https://lichess.org/PJTiGWmX
+46,2020-02,CsrsUr9O,55,28,19,9,10,3r1rk1/pp3pp1/2p3n1/3pP3/3P3Q/2P5/PP4R1/6RK b - - 0 28,devapriyan,2044,,bedo777,2072,,0-1,Ponziani Opening: Jaenisch Counterattack,https://lichess.org/CsrsUr9O
+47,2020-03,3y3pf6u8,49,25,19,9,10,r2r2k1/p4ppp/1p6/2pnN3/5PP1/5R2/PP3R1P/6K1 b - - 0 25,Andrey778,2083,,oresteperezdearma,2155,,1-0,"Italian Game: Classical Variation, Greco Gambit, Traditional Line",https://lichess.org/3y3pf6u8
+48,2020-03,b32UoiTk,51,26,19,9,10,r3r2k/pp4pp/2p5/3b4/3PpR2/P3B3/1P3RPP/6K1 b - - 3 26,LjuboCro,2034,,HanneBeate,2113,,1/2-1/2,Queen's Pawn,https://lichess.org/b32UoiTk
+49,2020-03,wmQrviVF,59,30,19,9,10,r4rk1/pp4pp/2p5/3p4/1P1PbRN1/P5P1/7P/5RK1 b - - 0 30,neocalvone94,2079,,mralizadeh021,2068,,0-1,"Dutch Defense: Stonewall Variation, Modern Variation",https://lichess.org/wmQrviVF
+50,2020-04,AQZrTfLp,49,25,19,9,10,r4r1k/p5pp/1p6/1Qp1pP1q/8/4P1P1/1P3R1P/5RK1 b - - 5 25,Abou-al-Valid,2015,,Lichanon,2012,,0-1,Queen's Gambit Declined,https://lichess.org/AQZrTfLp
+51,2020-04,GvolWJNG,53,27,19,9,10,r3r1k1/p1p1q1pp/1p2P3/2p3R1/Q7/6R1/PP4PP/7K b - - 0 27,Balaor,2031,,gummibaer,2023,,0-1,Scotch Game: Classical Variation,https://lichess.org/GvolWJNG
+52,2020-04,LV9kcYbN,58,29,19,9,10,6rk/1p3prp/p1p2R2/P2pP3/1q1P1RP1/5Q1P/7K/8 w - - 0 30,stargate1111,2038,,SirJay24,2089,,1-0,"Italian Game: Classical Variation, Greco Gambit, Anderssen Variation",https://lichess.org/LV9kcYbN
+53,2020-04,lOxTMroa,51,26,19,9,10,5rk1/pp4pp/2p2r1Q/3p4/8/5BRb/PP2N2P/6RK b - - 0 26,Rickiboulous1,2074,,jj1987,2138,,1-0,Dutch Defense: Queen's Knight Variation,https://lichess.org/lOxTMroa
+54,2020-05,JH5n6L74,45,23,19,9,10,3r1rk1/p4pp1/1p2p3/2p1P3/4QR2/2P1P3/Pq5P/5RK1 b - - 1 23,ThMachine,2242,,BUNNY_NEGI,2337,,0-1,Indian Game: Spielmann-Indian,https://lichess.org/JH5n6L74
+55,2020-05,dJk90C7L,48,24,19,9,10,r5k1/pp3pp1/2p4p/2Pp4/3Pr1PR/8/PP1K2P1/7R w - - 0 25,SinanDemirer,2061,,mihalych333,2178,,0-1,French Defense: Exchange Variation,https://lichess.org/dJk90C7L
+56,2020-05,nF3U5LIw,56,28,19,9,10,2r4k/p3rp1p/1p3p2/2p5/3P1P2/PN3qR1/3P3P/6RK w - - 0 29,HABIBULLAH33,2041,,Grosbaterrant,2001,,1-0,Polish Opening,https://lichess.org/nF3U5LIw
+57,2020-07,ZZqaekqk,64,32,19,9,10,5rk1/1p3p1p/p1p2RpQ/3pq3/PP3R2/2P4P/6P1/6K1 w - - 0 33,Silver68,2010,,faramarzmoezzi,2056,,1-0,Scandinavian Defense: Mieses-Kotroc Variation,https://lichess.org/ZZqaekqk
+58,2020-07,ik9cOh8c,62,31,19,9,10,4rbk1/1p4pp/2pr4/p2b2R1/7P/1P1NPB2/P3K3/6R1 w - - 0 32,Viti77,2332,,Fidecoach,2352,,1/2-1/2,English Opening: King's English Variation,https://lichess.org/ik9cOh8c
+59,2020-10,VSzi8RHt,61,31,19,10,9,3r2rk/p1B2Rpp/1pQ5/2p5/7b/P1P4P/1P4P1/5RK1 b - - 0 31,asmn,2197,,Mtl-Hammer-Headed,2051,,1-0,Sicilian Defense: Closed,https://lichess.org/VSzi8RHt
+60,2020-11,fk8rbfUb,56,28,19,9,10,4r1k1/p4p1p/1p1q1Pp1/2p5/5R2/2Pr2Q1/PP5P/5RK1 w - - 0 29,Ponderous,2152,,BeTtA2004,2276,,0-1,Sicilian Defense: Grand Prix Attack,https://lichess.org/fk8rbfUb
+61,2020-12,9lyEaBOO,59,30,19,9,10,4r1k1/pp3pp1/2pb2p1/3p2P1/3P4/1PP2R1P/P7/5R1K b - - 2 30,MadnessOn64Squares,2283,,CarnusMagelsun,2131,,1-0,Nimzo-Larsen Attack: Modern Variation,https://lichess.org/9lyEaBOO
+62,2020-12,hGzpvUUE,51,26,19,9,10,6k1/p4p1p/1p3B2/2p2p2/2P1r1q1/P3P3/3r1PRP/6RK b - - 5 26,IvanMartins,2031,,ChessClubKomotini,2168,,0-1,Nimzo-Indian Defense: Classical Variation,https://lichess.org/hGzpvUUE
+63,2021-01,AjOZ7GwW,55,28,19,9,10,5r1k/pp4pp/2p1br2/3p4/1P1P4/5RP1/P4R1P/3B2K1 b - - 2 28,mike_132,2039,,uzkuzk,2103,,1/2-1/2,Italian Game: Evans Gambit Accepted,https://lichess.org/AjOZ7GwW
+64,2021-01,t8wepESp,53,27,19,9,10,4r1k1/1p3pp1/p1p1r3/3pPR2/1PnB2P1/P6P/7K/5R2 b - - 5 27,bse55t,2041,,Duh98,2044,,0-1,Indian Game: Normal Variation,https://lichess.org/t8wepESp
+65,2021-02,12jvdOhf,35,18,19,10,9,r4rk1/pp3p1p/2p2R2/3p4/8/1PP1P3/P1P3PP/5RK1 b - - 2 18,Burboa,2423,,Glipp1,2319,,1/2-1/2,Nimzo-Larsen Attack: Classical Variation,https://lichess.org/12jvdOhf
+66,2021-02,17Cmyrhx,49,25,19,9,10,1rb3k1/p3qppp/1p6/2p5/8/1P1P4/PQ2PRB1/5RK1 b - - 1 25,mad_noor,2042,,AlwaysDizzy,2039,,1-0,Zukertort Opening: Sicilian Invitation,https://lichess.org/17Cmyrhx
+67,2021-02,T0HChBOi,59,30,19,10,9,6k1/1p3prp/2p3r1/1p1p2R1/3P1P2/P1P1PK2/1P3P2/6R1 b - - 4 30,RG2500,2111,,Zahar2612,2042,,1-0,Queen's Pawn Game: Levitsky Attack,https://lichess.org/T0HChBOi
+68,2021-03,zN5rOLsH,65,33,19,9,10,2r3k1/p3r1pp/qp6/2pp4/8/1PQ1PR1P/1B4P1/5RK1 b - - 1 33,Hai-Fisch,2210,,nikolaa64,2125,,1-0,Queen's Pawn Game: Colle System,https://lichess.org/zN5rOLsH
+69,2021-05,GqQKQnnP,43,22,19,10,9,3r1rk1/p2n1Rpp/1p6/2p2RB1/8/2PP4/P1P3PP/6K1 b - - 0 22,AlistairC,2242,,JohnBOD,2080,,1-0,Sicilian Defense: McDonnell Attack,https://lichess.org/GqQKQnnP
+70,2021-05,SPtbsYkE,71,36,19,9,10,3r2k1/1p3p1p/2p1r1n1/p2pPR2/8/P4RBP/1P4PK/8 b - - 2 36,MercuryR,2010,,rsafilipko,2157,,0-1,Danish Gambit,https://lichess.org/SPtbsYkE
+71,2021-08,HFeEMqCa,65,33,19,9,10,r5k1/p4pp1/1pb5/2pp2PR/5N2/PPP2r2/2P5/1K5R b - - 1 33,ima13gine,2099,,qwerz15096,2037,,0-1,Russian Game: Nimzowitsch Attack,https://lichess.org/HFeEMqCa
+72,2021-10,wzWIWrYm,49,25,19,9,10,r5k1/1p3Npp/2p5/p2p4/Pb1P4/1P2P1R1/1Bb5/2K3R1 b - - 0 25,EvgenijKozenko,2261,,matardandi,2059,,1-0,Horwitz Defense,https://lichess.org/wzWIWrYm
+73,2021-11,RLwauydv,47,24,19,9,10,5rk1/p3np1p/1p1p2p1/2p5/4P3/2PP3B/P1P2R1K/5R2 b - - 3 24,hannes_onno,2088,,dablukhan,2035,,1-0,Sicilian Defense: Closed,https://lichess.org/RLwauydv
+74,2021-11,WR9MPyWK,67,34,19,9,10,4r2k/p5pp/1p2P3/2pQ4/2PpN1Pn/1q6/5R1P/5RK1 b - - 3 34,cma4,2234,,seniyor,2023,,1-0,Queen's Gambit Declined: Albin Countergambit,https://lichess.org/WR9MPyWK
+75,2021-12,5WixwAUG,68,34,19,9,10,6rk/pp3p1p/1bp5/3p1Pr1/8/2P2RNP/P5PK/5R2 w - - 0 35,Niko602,2041,,mahmutalagoz_63,2019,,0-1,"Scotch Game: Göring Gambit, Double Pawn Sacrifice",https://lichess.org/5WixwAUG
+76,2022-01,BlrXPAmg,47,24,19,9,10,r5k1/ppn2rpp/2p5/3p4/3P4/2P4P/P1P3R1/2K2BR1 b - - 0 24,ima13gine,2105,,Sanchess-66,2075,,1/2-1/2,Latvian Gambit Accepted: Main Line,https://lichess.org/BlrXPAmg
+77,2022-01,taqXs3dE,56,28,19,9,10,r5k1/p3bpp1/1p4p1/2p5/4r3/4B1R1/PPP2P1P/6RK w - - 0 29,Daruna2300,2062,,Aleatorius,2058,,0-1,Russian Game: Nimzowitsch Attack,https://lichess.org/taqXs3dE
+78,2022-02,aYiklDs2,44,22,19,9,10,5rk1/pp3p1p/2p5/3p1p2/3Pr2R/8/PPP1KPP1/7R w - - 0 23,Chovancak,2040,,Kostroma2,2004,,1-0,"French Defense: Exchange Variation, Svenonius Variation",https://lichess.org/aYiklDs2
+79,2022-03,8sTaFQA2,53,27,19,9,10,5rk1/pp4pp/2p1r3/3pN3/3PnP2/4P2R/PP4K1/7R b - - 2 27,Talha_Anjum,2423,,Leko0,2187,,1-0,"Queen's Gambit Declined: Exchange Variation, Positional Variation",https://lichess.org/8sTaFQA2
+80,2022-03,Rq0K8cCR,58,29,19,9,10,3r2k1/p4rpp/1p6/2p2bR1/3bN2P/P2P4/1P3P2/1K4R1 w - - 0 30,prokopenkosergii,2026,,chuckbranson,2124,,0-1,"Four Knights Game: Italian Variation, Noa Gambit",https://lichess.org/Rq0K8cCR
+81,2022-05,VVAbQb1y,41,21,19,9,10,4r1k1/pp3ppp/2p5/3p4/5R2/3Br2P/PPP3P1/5RK1 b - - 2 21,GiorgiMach,2028,,Grischa72,2177,,1-0,French Defense: Queen's Knight,https://lichess.org/VVAbQb1y
+82,2022-05,dWg341xq,58,29,19,9,10,4r1k1/1p3p1p/2p3r1/p2p4/4q3/PP2P1Q1/5PRP/6RK w - - 0 30,Budul,2253,,AIIHAN1120412,2217,,1/2-1/2,"Indian Defense: Budapest Defense, Fajarowicz-Steiner Variation",https://lichess.org/dWg341xq
+83,2022-07,JbntlMAH,61,31,19,10,9,3rr1k1/pB4pp/Pp6/2pn4/4P3/2P2RP1/1P5P/5RK1 b - - 0 31,ike-nurjannah,2214,,ChessWorriowRomania,2171,,1-0,Saragossa Opening,https://lichess.org/JbntlMAH
+84,2022-07,OfuRaKdO,50,25,19,9,10,3r1rk1/p5pp/1p1qpP2/2p5/2P1Q3/2P5/P4RP1/5RK1 w - - 0 26,PaquitoFIMO,2064,,rezaei1360,2147,,1-0,Queen's Gambit Declined: Normal Defense,https://lichess.org/OfuRaKdO
+85,2022-07,movHj5IJ,47,24,19,10,9,r4Rk1/p5pp/1p2p3/2pb4/8/1B1P4/PPP3PP/5R1K b - - 0 24,thesinger43,2079,,Apoditio,2030,,0-1,Zukertort Opening: Tennison Gambit,https://lichess.org/movHj5IJ
+86,2022-07,wUKw1FwH,42,21,19,9,10,2r3k1/p4ppp/1p2p3/2b1P3/2P5/2B2RP1/P2r3P/5RK1 w - - 2 22,Eyelesschess,2018,,Rosales05,2264,,0-1,"English Opening: Anglo-Indian Defense, King's Knight Variation",https://lichess.org/wUKw1FwH
+87,2022-08,hZLz3bgJ,57,29,19,9,10,6k1/p1q1rp1p/1p1p1RP1/2pPr3/2P1P1P1/3Q4/7K/5R2 b - - 0 29,annica_ananas,2095,,NURHAN2020,2257,,0-1,Pirc Defense: Roscher Gambit,https://lichess.org/hZLz3bgJ
+88,2022-10,JnVAzpNy,53,27,19,9,10,2r1r1k1/pb3p1p/1p4p1/2p5/2P1PR2/1P6/P5BP/5RK1 b - - 1 27,Yahyaalghazali19,2045,,noAlone,2186,,0-1,"English Opening: Symmetrical Variation, Normal Variation",https://lichess.org/JnVAzpNy
+89,2022-10,cPjapztm,56,28,19,9,10,3r2k1/p3rppp/1p6/2pb4/3P2P1/P2BP2P/3K1R2/5R2 w - - 0 29,bhuMika2014,2034,,DavidGirsvaldas,2120,,0-1,Scotch Game: Schmidt Variation,https://lichess.org/cPjapztm
+90,2022-12,2MCKPWKy,79,40,19,9,10,6k1/pp1q1rpp/2p5/3pQ3/3P1P2/3b4/PP2NKR1/6R1 b - - 13 40,uscf1167,2116,,familychess1,2119,,0-1,Zukertort Opening: Queen's Gambit Invitation,https://lichess.org/2MCKPWKy
+91,2022-12,7QxgpooX,51,26,19,9,10,4r1k1/pp4pp/2p2p2/3p4/PP1P4/5RPP/4r1PK/5R2 b - - 0 26,BONTHEL,2004,,ChandramaniAkoijam7,2056,,1/2-1/2,Indian Defense,https://lichess.org/7QxgpooX
+92,2022-12,XQSZXDNw,53,27,19,10,9,3r1Rk1/pp4pp/2p5/2Ppn3/3N2P1/4P2P/PP6/5RK1 b - - 0 27,aleksandar1952,2008,,dMachin,2155,,1/2-1/2,Queen's Gambit Declined: Orthodox Defense,https://lichess.org/XQSZXDNw
+93,2022-12,dEdGz1Kt,57,29,19,10,9,2r3k1/1p3pp1/2pq2r1/3p4/3P4/4P1RP/PPQ2P1K/6R1 b - - 2 29,pushok2011,2040,,Assassin24,2054,,1-0,"Queen's Gambit Declined: Orthodox Defense, Rubinstein Attack",https://lichess.org/dEdGz1Kt
+94,2022-12,eEEM0Z9y,41,21,19,10,9,r4r1k/pp4pp/2p3Q1/3bP3/5B2/1P6/P4RPP/5RK1 b - - 0 21,moustruito,2285,,ViennaLover1999,2200,,1-0,"Ruy Lopez: Schliemann Defense, Schönemann Attack",https://lichess.org/eEEM0Z9y
+95,2023-01,tIlPAmzp,53,27,19,9,10,4r1k1/p3r1pp/1p6/2p5/2Pp1P2/4n1R1/PP1N3P/2K3R1 b - - 3 27,KingSmasher35,2055,,morgadochess,2289,,0-1,Indian Defense,https://lichess.org/tIlPAmzp
+96,2023-04,Vk4ZaFcC,48,24,19,9,10,4r1k1/pp3pp1/2p1r3/3pn3/5KP1/P1N4P/1PP2R2/5R2 w - - 0 25,pakhan873,2062,,FCKCPPL,2231,,0-1,French Defense: Exchange Variation,https://lichess.org/Vk4ZaFcC
+97,2023-06,yWhzbbYX,58,29,19,9,10,4r1k1/pp4pp/1qp2r2/3p1P2/P4R1P/6Q1/2P3P1/5R1K w - - 0 30,vitaliyS,2095,,Ter77ValPal,2065,,0-1,Bishop's Opening,https://lichess.org/yWhzbbYX
+98,2023-08,bhfAh1VH,41,21,19,9,10,r4rk1/p4ppp/1p4n1/2p2RP1/2B5/8/PP4PP/5RK1 b - - 1 21,leoaba,2059,,maximgovorukha,2240,,0-1,French Defense: Steiner Variation,https://lichess.org/bhfAh1VH
+99,2023-09,SHiWlPSR,49,25,19,9,10,1r1qn2k/p4Rpp/1p6/2pPp3/P3P1Q1/2P5/6P1/5RK1 b - - 0 25,Surprise_Kenny,2181,,PTsai,2085,,1-0,Nimzo-Indian Defense: Sämisch Variation,https://lichess.org/SHiWlPSR
+100,2023-09,wh1EqxKD,49,25,19,9,10,1r2nrk1/pb3p1p/1p4P1/2p1P3/4B3/5RN1/6PP/5RK1 b - - 0 25,JaremaC00l,2120,,Nokey1427,2129,,0-1,Modern Defense: Two Knights Variation,https://lichess.org/wh1EqxKD
+101,2023-10,3zevANWk,57,29,19,9,10,6k1/p2r2pp/1p6/2p1n1P1/3pP3/P4rBR/1PP5/1K5R b - - 1 29,alexbor1,2092,,vjcheslav,2208,,0-1,Caro-Kann Defense: Maróczy Variation,https://lichess.org/3zevANWk
+102,2023-11,ILmOSrPE,55,28,19,10,9,3r1rk1/p4pp1/1p6/2p1PR2/2P4p/4P2P/PP3RPK/8 b - - 0 28,DimpleKnotwise,2115,,unutohamleyi,2041,,1-0,Queen's Pawn Game: Torre Attack,https://lichess.org/ILmOSrPE
+103,2023-11,N3x4hj5i,57,29,19,9,10,5rk1/pp4pp/1np2r2/3p4/8/3P1NP1/PP3RKP/5R2 b - - 4 29,Ponderous,2095,,Already1D,2003,,0-1,Alekhine Defense: Normal Variation,https://lichess.org/N3x4hj5i
+104,2023-12,s5D3jz8l,65,33,19,9,10,5rk1/1p4pp/p1p4r/2Pp4/1P1PpR2/2N1P1KP/8/5R2 b - - 3 33,Evachesslover,2103,,vjcheslav,2234,,1-0,Réti Opening,https://lichess.org/s5D3jz8l
+105,2024-03,7D6USm88,63,32,19,9,10,5r1k/1p4pp/2p2r2/3p1B2/2pPpP2/P1P5/1PK2R2/5R2 b - - 0 32,bilis,2098,,Squaretaker,2290,CM,0-1,Trompowsky Attack: Edge Variation,https://lichess.org/7D6USm88
+106,2024-04,3rpgh04w,48,24,19,9,10,5rk1/p3rppp/1p6/1Qpq4/P4R2/1P6/2P3PP/5RK1 w - - 0 25,DrinkWorks,2012,,shamild,2193,,0-1,Italian Game: Deutz Gambit,https://lichess.org/3rpgh04w
+107,2024-04,dYnwcW7z,77,39,19,9,10,5rk1/1p3rpp/p1p5/3b4/1q3BP1/1P4KP/P1Q2R2/5R2 b - - 4 39,Vvilik,2125,,John1914,2269,,0-1,"English Opening: Anglo-Indian Defense, Scandinavian Defense, Exchange Variation",https://lichess.org/dYnwcW7z
+108,2024-05,9NHbZtOM,46,23,19,10,9,2r2r1k/p5pp/1p3p2/B1b5/3P4/2P2R1P/PP4P1/5R1K w - - 0 24,DanielBroomfield,2068,,torch120184,2035,,0-1,Bishop's Opening: Vienna Hybrid,https://lichess.org/9NHbZtOM
+109,2024-05,Az5YIuyy,50,25,19,9,10,4r1rk/p4pp1/1p5p/2pP4/2P1q3/8/PQ3PRP/6RK w - - 0 26,levitanizak,2090,,Ruchey,2096,,1-0,"English Opening: Anglo-Indian Defense, Anglo-Grünfeld Variation",https://lichess.org/Az5YIuyy
+110,2024-05,y1soQ1qk,65,33,19,10,9,4r1k1/1p3rpp/2p5/3p4/3P1P1P/P2N1Pn1/1P4R1/3K2R1 b - - 0 33,Creisi,2115,,Castlingking2015,2213,,0-1,"Queen's Pawn Game: Colle System, Anti-Colle",https://lichess.org/y1soQ1qk
+111,2024-06,RSsYSagS,50,25,19,9,10,4r1k1/1p4pp/1Qp2p2/1P1p4/r3q3/2P1PR2/6PP/5RK1 w - - 0 26,Kalle321,2005,,nakajima_ml,2009,,0-1,Polish Opening: Outflank Variation,https://lichess.org/RSsYSagS
+112,2024-07,4HfJeIsO,61,31,19,9,10,6k1/1p3ppp/p1p5/P2p4/3P4/4P2P/1P1BKRrq/5R2 b - - 1 31,Invisible-player,2137,,galiffrey,2125,,0-1,"Slav Defense: Quiet Variation, Pin Defense",https://lichess.org/4HfJeIsO
+113,2024-07,afJj0vY6,47,24,19,10,9,5rk1/p3Qpp1/1p6/2p5/3qn3/1B3R2/PPP3PP/5R1K b - - 0 24,saltattack,2074,,TBridge1728,2046,,1-0,Italian Game: Deutz Gambit,https://lichess.org/afJj0vY6
+114,2024-07,yAiyMtij,49,25,19,9,10,5rk1/p5pp/1p2p2q/2p5/3P2Q1/2P1r2P/PP4RK/6R1 b - - 1 25,Radja24,2132,,sutianxiang,2326,,0-1,Queen's Pawn Game,https://lichess.org/yAiyMtij
+115,2024-10,Ij6ZyR25,57,29,19,9,10,5rk1/p1p2rpp/1p4n1/2b5/2PB4/4K2P/P2N1PR1/6R1 b - - 0 29,thesinger43,2034,,chessfora,2121,,0-1,French Defense: Knight Variation,https://lichess.org/Ij6ZyR25
+116,2024-11,yIPm0NKD,41,21,19,9,10,r4Rk1/pp4pp/2p5/3pq3/6QN/3Pb3/P5PP/5R1K b - - 0 21,Ponderous,2078,,geilerturk,2166,,0-1,"Vienna Game: Vienna Gambit, Breyer Variation",https://lichess.org/yIPm0NKD
+117,2025-01,dlJKc6WL,45,23,19,10,9,5Rk1/p1Nnr1pp/1pn5/2p3P1/2P5/B1P5/P6P/5RK1 b - - 0 23,Stonie68,2083,,A129,2112,,0-1,English Defense,https://lichess.org/dlJKc6WL
+118,2025-02,powwHpCb,45,23,19,9,10,r3r1k1/pp3pp1/2p5/3p1R2/3P4/4q1PP/PPQ4K/5R2 b - - 1 23,TheEnisey88,2237,,SerWillow,2374,,0-1,Queen's Gambit Declined,https://lichess.org/powwHpCb
+119,2025-04,5wbwM4vq,75,38,19,9,10,3br1k1/p5pp/1p1pN3/2pP2P1/r1P2R1P/6PK/8/5R2 b - - 3 38,a_true_Ninja,2158,,LIYV,2051,,1-0,"Queen's Indian Defense: Classical Variation, Traditional Variation",https://lichess.org/5wbwM4vq
+120,2025-06,fUxfdW2Q,51,26,19,9,10,5rk1/pp3qpp/2p5/3pP1Q1/3P4/7r/PP2KPR1/6R1 b - - 1 26,renselmatthew,2045,,Spasoje93,2054,,0-1,"Italian Game: Classical Variation, Greco Gambit",https://lichess.org/fUxfdW2Q
+121,2025-07,8QkzPEwb,51,26,19,10,9,5rk1/p1Q3pp/1p6/2p3q1/P3rN2/5R2/1PP3PP/5RK1 b - - 0 26,M1N1M3,2039,,VladislavSekatskiy,2086,,1-0,Sicilian Defense,https://lichess.org/8QkzPEwb
+122,2025-07,QXfeEoym,49,25,19,9,10,1r3rk1/p4pp1/1p6/2pPP2p/P1Q2R1P/q7/6P1/5RK1 b - - 0 25,owkwk,2231,,SAMMELALBUM,2137,,1/2-1/2,"Queen's Gambit Declined: Three Knights, Vienna Variation",https://lichess.org/QXfeEoym
+123,2025-07,TSrWKqRG,43,22,19,9,10,2r2r1k/pp4pp/2p1Q3/3pP3/5R1P/4P3/1qPK2P1/5R2 b - - 1 22,andres-miguel-rondon,2036,,anatoliy324,2005,,0-1,Dutch Defense,https://lichess.org/TSrWKqRG
+124,2025-10,pHcEj5jz,39,20,19,9,10,2rr2k1/pb3p1p/1p2pR2/2b5/2P5/8/PP2N1PP/5R1K b - - 2 20,Reyaan_GH,2047,,jerrellpChess,2093,,0-1,Yusupov-Rubinstein System,https://lichess.org/pHcEj5jz
+125,2025-12,2CWT6eDI,47,24,19,9,10,5rk1/1p4pp/1pp5/3pr3/4b1PP/P3P3/1P1KBR2/5R2 b - - 5 24,scorned,2201,,Kanagaraja145,2140,,1-0,Semi-Slav Defense,https://lichess.org/2CWT6eDI
+126,2026-01,cdkBHanW,52,26,19,9,10,6k1/ppb3pp/2p3n1/3p1R2/3P4/4r2P/PPP3P1/5RK1 w - - 0 27,antoninus92,2152,,CHESSAMS,2135,,0-1,"French Defense: Classical Variation, Delayed Exchange Variation",https://lichess.org/cdkBHanW
+127,2026-01,iZ8Ccsxx,70,35,19,9,10,2r4k/p5pp/1p6/2p5/4pRqP/P2rP1P1/1P1Q3K/5R2 w - - 0 36,Chessplayer2075,2180,,Computer-Genius,2023,,1-0,"English Opening: Symmetrical Variation, Rubinstein Variation",https://lichess.org/iZ8Ccsxx
+128,2026-02,w5IHQdxv,43,22,19,9,10,2r4k/p4Rpp/1p1p4/2p5/2nPn3/P1P1B2P/6P1/5RK1 b - - 2 22,WARMACHINEHYPER,2260,,Mikel007,2092,,1-0,Nimzo-Indian Defense: Sämisch Variation,https://lichess.org/w5IHQdxv
+129,2026-04,OIgaBMCz,51,26,19,9,10,b2r3k/p4Rpp/1p6/2p5/2Bp3P/1P4P1/P1P3r1/2K2R2 b - - 10 26,EasyWinD1,2115,,DukeLH,2139,,1-0,Vienna Game: Falkbeer Variation,https://lichess.org/OIgaBMCz
+130,2026-05,AZgQYyrE,57,29,19,10,9,4r2k/p3q1pp/1p2r3/2pQP3/8/2P2R2/PP4PP/5RK1 b - - 6 29,AdwaitSahu,2070,,Antony_Eshaan,2146,,0-1,French Defense: Exchange Variation,https://lichess.org/AZgQYyrE
+131,2026-05,QVmWHM35,71,36,19,9,10,2B2n1k/p5pp/1p1r1b2/2p4P/P2p4/1P1P4/2P2R2/5RK1 b - - 0 36,dsgamer23,2190,,Gambit37,2179,,1-0,Caro-Kann Defense: Endgame Offer,https://lichess.org/QVmWHM35
+132,2026-06,uQXNQLX9,46,23,19,9,10,5rk1/1p4pp/p1p1p3/2Pp4/1P1P2r1/5R2/1P2P1KP/5R2 w - - 0 24,Andrea62,2055,,Leonardo26102012,2025,,0-1,Slav Defense: Modern Line,https://lichess.org/uQXNQLX9
+133,2026-07,zXTOXMzW,55,28,19,9,10,3r1rk1/p5pp/1p3N2/2p5/5R2/1q1PP1P1/nB2Q3/5RK1 b - - 0 28,majiujiu,2256,,irakli2016,2134,,1-0,"English Opening: Symmetrical Variation, Rubinstein Variation",https://lichess.org/zXTOXMzW
+134,2026-09,FyTCS3DQ,75,38,19,9,10,4r2k/1p4pp/1Np5/2Pp4/1P3Pq1/3QPpr1/5R2/4KR2 b - - 0 38,DraganKojic1957,2128,,Gambitmat86,2055,,0-1,Dutch Defense: Queen's Knight Variation,https://lichess.org/FyTCS3DQ
+135,2026-11,P2USIHOl,61,31,19,9,10,6k1/1p4pp/2p5/3p1rn1/pP6/4rPP1/PB3RKP/5R2 b - - 6 31,ysgwydd,2054,,chatakkuma,2254,,0-1,English Opening: Agincourt Defense,https://lichess.org/game/P2USIHOl
+136,2020-01,2ok82maI,79,40,20,10,10,4q1k1/1p4pp/p1p1rr2/3p2RP/PP3P2/2P1P3/5K2/3Q2R1 b - - 6 40,tirumpu,2309,,ThMachine,2270,,1/2-1/2,Zukertort Opening: Queen's Gambit Invitation,https://lichess.org/2ok82maI
+137,2020-01,nmylRsMK,48,24,20,10,10,r5k1/1p2rRpp/2p5/p2p4/P1Q1P3/1P2q3/1P4PP/5R1K w - - 0 25,AMG89,2074,,ravi1111,2131,,0-1,Scotch Game: Potter Variation,https://lichess.org/nmylRsMK
+138,2020-01,yNrolcbC,49,25,20,10,10,4r1k1/1p2r1pp/p1pb4/3p4/3P1PP1/1PNP4/1P3RK1/5R2 b - - 2 25,marekpiekarz,2047,,Mtl-Hammer-Headed,2079,,0-1,"Queen's Pawn Game: Colle System, Anti-Colle",https://lichess.org/yNrolcbC
+139,2020-02,0rGEZ749,51,26,20,10,10,r4rk1/pp3ppn/2p5/3p2P1/3P1NRP/P3P3/1P3K2/6R1 b - - 0 26,kungfupanda20008,2199,,mahdi20202020,2131,,1-0,Queen's Pawn Game: Chigorin Variation,https://lichess.org/0rGEZ749
+140,2020-02,7gJlSpkH,41,21,20,10,10,r5k1/pp3Rpp/2pq4/3p4/6r1/1BP1B3/P1P3PP/5RK1 b - - 0 21,chess_chopra64,2025,,cosxdx,2037,,0-1,"Scotch Game: Scotch Gambit, Advance Variation",https://lichess.org/7gJlSpkH
+141,2020-02,Z1ubwpBx,45,23,20,10,10,5rk1/1pb3pp/2p2r2/p1Pp4/P2N4/4PRP1/1P5P/5RK1 b - - 2 23,lordvariente,2157,,maur_ago,2038,,1-0,King's Indian Attack,https://lichess.org/Z1ubwpBx
+142,2020-02,xZ98iwWj,53,27,20,10,10,5rk1/p4pBp/1p6/2p3Pq/5P2/1P2PR1P/n2r4/Q4RK1 b - - 0 27,ameys25,2028,,invalid_click,2018,,0-1,Nimzo-Larsen Attack: Modern Variation,https://lichess.org/xZ98iwWj
+143,2020-03,5do8JtHH,47,24,20,10,10,r4rk1/p4pp1/1p1Pp3/2pn2P1/8/1P1P1R2/PB5P/5RK1 b - - 2 24,luizandrepfaltz2020,2100,,russian3,2051,,1-0,Scandinavian Defense,https://lichess.org/5do8JtHH
+144,2020-03,QHbS3h8a,55,28,20,10,10,3r3k/pb4pp/1pq5/2p1B3/P4PP1/8/1PPr1R1K/5RQ1 b - - 8 28,eastfarm42,2026,,zharfandish,2104,,1/2-1/2,Scotch Game,https://lichess.org/QHbS3h8a
+145,2020-03,t6nyimM4,51,26,20,10,10,4r1k1/pp4pp/2p1rP2/2Pp3q/1P6/P2QPR1P/6K1/5R2 b - - 0 26,PaquitoFIMO,2071,,Mizochessprince,2065,,1-0,Englund Gambit,https://lichess.org/t6nyimM4
+146,2020-03,uWQNRR8x,49,25,20,10,10,5Qk1/1p4pp/2p5/3pN1q1/p2Pbr2/8/PP3RPP/5RK1 b - - 0 25,zuletacabure,2045,,AbdulKhaliq,2006,,1/2-1/2,"Italian Game: Classical Variation, Greco Gambit, Traditional Line",https://lichess.org/uWQNRR8x
+147,2020-04,sq303kXn,47,24,20,10,10,rn2q1k1/1p4pp/2p5/3p4/2PP2R1/1PBQPr1P/8/2K3R1 b - - 0 24,Nedalkanaan,2122,,fromtiltedtotitled,2130,,0-1,Nimzo-Larsen Attack: Modern Variation,https://lichess.org/sq303kXn
+148,2020-06,0uYQGCAd,58,29,20,10,10,7k/p2q2pp/1p1r1p2/2p1r3/1PQ1P3/P7/3P1RPP/5RK1 w - - 0 30,S_777_S,2015,,SimonHealeas,2063,,0-1,English Opening: King's English Variation,https://lichess.org/0uYQGCAd
+149,2020-07,BfktjxKU,49,25,20,10,10,3r2k1/pp2r1pp/2p1q3/3pP3/3P4/2PQ1R2/P5PP/5R1K b - - 2 25,NI360,2105,,no_onecanbeatme,2303,,1/2-1/2,"Italian Game: Classical Variation, Greco Gambit",https://lichess.org/BfktjxKU
+150,2020-07,iK02DWug,43,22,20,10,10,r4rk1/pp3p1p/2p3P1/3p4/3b1P1R/P1N2P2/1P3P2/2K4R b - - 0 22,Green_goblin,2240,,olegpel1970,2115,,0-1,Queen's Gambit Declined: Barmen Variation,https://lichess.org/iK02DWug
+151,2020-08,ly96KDOf,49,25,20,10,10,r3r1k1/1p3ppp/2p5/3p4/Pp3PP1/1P1P1R2/2P2RP1/7K b - - 0 25,IzoRyu,2040,,SchachAttacker,2095,,0-1,Nimzo-Larsen Attack: Classical Variation,https://lichess.org/ly96KDOf
+152,2021-01,HMjQKwoe,54,27,20,10,10,4r1k1/pb4pp/1p3n1q/2p1P3/8/2P5/PP2QRPP/5RK1 w - - 1 28,tbabaev,2142,,to_supriatna,2081,,0-1,Indian Game,https://lichess.org/HMjQKwoe
+153,2021-01,N7qEFcWx,44,22,20,10,10,5rk1/p4pp1/1p5p/2p5/2Pp4/3Pr1P1/PP2PR1P/5RK1 w - - 0 23,Gmquangvn2009,2012,,Son-of-Lost-Haven,2030,,1-0,Zukertort Opening: Black Mustang Defense,https://lichess.org/N7qEFcWx
+154,2021-02,9Tp5mwNT,43,22,20,10,10,r4rk1/p1q2p1p/1p3nR1/2b5/8/1QN1PN2/PP2BK2/6R1 b - - 0 22,Mtl-Hammer-Headed,2047,,skoromat,2056,,1-0,Scandinavian Defense: Mieses-Kotroc Variation,https://lichess.org/9Tp5mwNT
+155,2021-02,y7MEXJi2,43,22,20,10,10,5rk1/pp4pp/2p2r2/3p1b2/1P3P1P/P5R1/2P1NP2/2K3R1 b - - 2 22,oussama_classical,2169,,Detlef_Roefe,2088,,1-0,Rapport-Jobava System,https://lichess.org/y7MEXJi2
+156,2021-03,nhVLhEY7,43,22,20,10,10,r3r1k1/1p3p1p/2p5/p2p1R2/P2Pn3/BP2P3/6PP/5RK1 b - - 3 22,EtoKrayVoobscheVily,2030,,jordanZ,2071,,1/2-1/2,Queen's Gambit Declined: Normal Defense,https://lichess.org/nhVLhEY7
+157,2021-05,tigCkZQn,52,26,20,10,10,1r2rnk1/p4pp1/1p5p/2p1PR2/3P4/B1P5/P5PP/5RK1 w - - 0 27,Burning-King,2217,,kulik2007,2057,,1-0,"Queen's Gambit Declined: Vienna Variation, Quiet Variation",https://lichess.org/tigCkZQn
+158,2021-06,V79ydjaJ,45,23,20,10,10,r5k1/p3qp1p/1p1r1p2/2pP1R2/2Q5/2P5/PP4PP/5RK1 b - - 4 23,igormezentsev,2177,,Korytov_Petr,2024,,1-0,Caro-Kann Defense: Two Knights Attack,https://lichess.org/V79ydjaJ
+159,2021-06,siUhdoI4,49,25,20,10,10,3rn1k1/p5pp/1p6/n1pPP1q1/2P2R2/8/P3Q1PP/5RK1 b - - 5 25,Brap69,2016,,rossoscuro,2020,,1-0,Nimzo-Indian Defense,https://lichess.org/siUhdoI4
+160,2021-07,L5ARFtgL,44,22,20,10,10,4r1k1/p3rppp/1p6/2ppPR2/3P4/2P5/PP4PP/5RK1 w - - 0 23,Sanchess-66,2051,,COCOf2008,2080,,1/2-1/2,"French Defense: Rubinstein Variation, Blackburne Defense",https://lichess.org/L5ARFtgL
+161,2021-08,rpvSbnhl,41,21,20,10,10,r4rk1/pp4pp/2p5/3pPn2/3P3P/3BP3/PP4R1/2K3R1 b - - 2 21,Sakinaga01,2096,,DieterHofene,2191,,1-0,French Defense: Orthoschnapp Gambit,https://lichess.org/rpvSbnhl
+162,2021-09,j5kvy7BD,41,21,20,10,10,r4rk1/pp4pp/2p5/3pq3/8/2PQPR2/PP4PP/5RK1 b - - 1 21,Denuwan2007,2216,,nikola64,2109,,1-0,Queen's Pawn Game: London System,https://lichess.org/j5kvy7BD
+163,2021-09,qWCATC9e,52,26,20,10,10,4r2k/p5pp/1p1p2n1/2p5/3B1P2/P1P3P1/P3rRKP/5R2 w - - 0 27,CEG78-DSon,2142,,TheCasualCow,2106,,0-1,Scotch Game: Classical Variation,https://lichess.org/qWCATC9e
+164,2021-10,LLe6yVC2,77,39,20,10,10,1r3rk1/p2n2pp/Pp6/1Pp2RP1/2PpP3/3P4/3N4/5RK1 b - - 0 39,Wolke2064,2211,,rjml,2099,,1/2-1/2,Nimzo-Larsen Attack: Classical Variation,https://lichess.org/LLe6yVC2
+165,2021-10,mlh21FlT,45,23,20,10,10,4r1k1/p3qp1p/1p1p4/2pP1R2/2P1r3/1P6/P5PP/3Q1RK1 b - - 0 23,MNM1379,2320,,bakovka,2188,,1/2-1/2,"English Opening: Anglo-Indian Defense, King's Indian Formation",https://lichess.org/mlh21FlT
+166,2021-11,UNeN0BWp,57,29,20,10,10,6k1/pp2r1pp/q1p5/2np1P2/5N2/6R1/PPP4P/2KB2R1 b - - 14 29,chuckbranson,2155,,spluk,2013,,0-1,Latvian Gambit Accepted: Bilguer Variation,https://lichess.org/UNeN0BWp
+167,2021-12,k85qSFjS,47,24,20,10,10,4r2k/pp2q1pp/2p5/3pn3/2PQ1R2/1P2P3/P2K2PP/5R2 b - - 1 24,KoringaMan,2239,,emadoov,2108,,1-0,Dutch Defense: Queen's Knight Variation,https://lichess.org/k85qSFjS
+168,2022-02,G6ci247r,40,20,20,10,10,5rk1/p4ppp/1p2rn2/2p5/5R2/2NP3P/PPP3PK/5R2 w - - 0 21,Aci_Liat,2021,,PlayingBest234,2097,,1/2-1/2,King's Gambit Declined: Queen's Knight Defense,https://lichess.org/G6ci247r
+169,2022-03,imjkjdfU,37,19,20,10,10,r4rk1/pp4pp/2p5/3p4/3Pq3/4PRP1/PP2Q2P/5RK1 b - - 1 19,Ewangelizacja,2049,,Mihaeldbk,2116,,0-1,Queen's Pawn Game: Zukertort Variation,https://lichess.org/imjkjdfU
+170,2022-04,nrjygIFL,48,24,20,10,10,3rr1k1/p5pp/1p2P1q1/2pb1R2/8/2N1Q1P1/PP5P/5RK1 w - - 0 25,Viktor_Tahirov555,2302,,Thee_ghettoboy,2025,,1-0,Scotch Game,https://lichess.org/nrjygIFL
+171,2022-04,xesvWWYB,87,44,20,10,10,5rk1/p3b1pp/1p2P3/2pr1PP1/3p4/1P3R2/P6P/2B2R1K b - - 1 44,Anwen_Digo,2341,,Lasker17,2188,,1-0,"English Opening: Agincourt Defense, Neo-Catalan Declined",https://lichess.org/xesvWWYB
+172,2022-07,5DIVVKmP,65,33,20,10,10,4r1k1/p4pp1/1p2qb1B/2p5/5R2/2P3Q1/PP4PP/4rR1K b - - 2 33,tirumpu,2228,FM,batjok,2205,,0-1,"Four Knights Game: Spanish Variation, Rubinstein Variation",https://lichess.org/5DIVVKmP
+173,2022-07,6w3lPwWS,47,24,20,10,10,3r1rk1/p2q1pp1/1p5p/2p1P3/4QP2/1P3R2/P5PP/5R1K b - - 3 24,Andresinho,2111,,HerDutchness,2108,,1-0,"Queen's Gambit Declined: Tartakower Defense, Exchange Variation",https://lichess.org/6w3lPwWS
+174,2022-07,k0grk4JL,35,18,20,10,10,r4Rk1/pp1b2pp/2p5/3pq3/8/2N1P3/PP2Q1PP/5RK1 b - - 0 18,Gameoverbruh,2004,,MNRosas1971,2180,,0-1,Dutch Defense: Queen's Knight Variation,https://lichess.org/k0grk4JL
+175,2022-08,3mTwQIsh,43,22,20,10,10,4r1k1/1p3p1p/2p3p1/2Ppq3/rP6/P2QP3/5RPP/5RK1 b - - 1 22,PongosBongos,2129,,Evgeny036,2157,,0-1,Polish Opening: Outflank Variation,https://lichess.org/3mTwQIsh
+176,2022-08,QNRCBSWB,43,22,20,10,10,r3rnk1/pp4pp/2p5/3p4/8/1NP1PR2/PP4PP/5RK1 b - - 1 22,Cayones,2124,,Makola006,2007,,0-1,Queen's Pawn Game: Mason Variation,https://lichess.org/QNRCBSWB
+177,2022-10,W1L5mV9g,49,25,20,10,10,6k1/p2r1p1p/1p4p1/2p1b1B1/4P3/2Pr1R1P/PP4P1/5RK1 b - - 6 25,happiness_heaven,2028,,AttackSparrow,2334,FM,0-1,Indian Defense,https://lichess.org/W1L5mV9g
+178,2022-10,kLdQaIFm,50,25,20,10,10,4r1k1/pp3p1p/2p3p1/2Pb2q1/3P4/P3PR1P/2Q3P1/5RK1 w - - 0 26,Chessdefender2020,2005,,sanja_a,2176,,1-0,"French Defense: Exchange Variation, Monte Carlo Variation",https://lichess.org/kLdQaIFm
+179,2022-10,uGFMi7hA,47,24,20,10,10,6rk/pp2rp1p/2p3q1/3pP3/5PR1/2N5/PPPQ4/2K3R1 b - - 0 24,anandloks,2020,,Mushkil3000,2002,,1-0,Queen's Pawn Game: Zukertort Variation,https://lichess.org/uGFMi7hA
+180,2022-11,Uja9Ufj6,50,25,20,10,10,3r1rk1/p4ppp/1p2q3/2p1P3/3P1R1P/2P3P1/P3Q1K1/5R2 w - - 0 26,Hematom87,2361,,RogerWatte,2207,,1/2-1/2,"Vienna Game: Vienna Gambit, Modern Variation",https://lichess.org/Uja9Ufj6
+181,2023-01,wauS1nmA,55,28,20,10,10,r4rk1/p5pp/1p6/2pPp3/2P1P2n/8/PP2BR1P/1K3R2 b - - 2 28,metallrotte,2076,,chocolate10,2014,,0-1,Pirc Defense,https://lichess.org/wauS1nmA
+182,2023-04,tpiUSsNd,55,28,20,10,10,5q1k/pp1r1p1p/2p1r2R/3pP1Q1/8/2P4R/P1P3PP/6K1 b - - 14 28,Mynameislegion,2203,,ChessDetective314,2082,,1/2-1/2,"Russian Game: Modern Attack, Center Variation",https://lichess.org/tpiUSsNd
+183,2023-06,V8mVSy5J,63,32,20,10,10,4r1k1/p5pp/1p1p1r2/2pPp3/2P1P1P1/5R2/PP4PK/5R2 b - - 1 32,aleksandar1952,2078,,BigSabee,2118,,1-0,Nimzo-Indian Defense,https://lichess.org/V8mVSy5J
+184,2023-08,hhMZN31C,50,25,20,10,10,5rk1/p5pp/1p3n2/2p1r3/3q4/1P1B1R2/P1P1Q1PP/5R1K w - - 0 26,LuEi1504,2134,,Songzichen,2029,,1-0,Queen's Pawn Game: Colle System,https://lichess.org/hhMZN31C
+185,2023-08,v60OpfDe,48,24,20,10,10,3rr1k1/Qp3ppp/2pB4/3bP3/8/2P2RP1/P3q2P/5RK1 w - - 0 25,Viktor0308,2093,,Danzawhite,2042,,0-1,Queen's Gambit Declined: Ragozin Defense,https://lichess.org/v60OpfDe
+186,2023-09,OqS8BW42,45,23,20,10,10,5rk1/pQ3ppp/1p2p3/2p2R2/8/2P1P3/PP2q1PP/5RK1 b - - 0 23,MoUcHeSs0707,2056,,zyx11223,2334,,1/2-1/2,"Sicilian Defense: Alapin Variation, Barmen Defense",https://lichess.org/OqS8BW42
+187,2023-10,IjVrOItP,60,30,20,10,10,4r1k1/1p2rppp/2p3q1/2PbP3/1P1P1Q2/5R2/6PN/5RK1 w - - 3 31,tofik56,2022,,beginningless,2152,,0-1,Indian Defense: Normal Variation,https://lichess.org/IjVrOItP
+188,2023-10,S2PYdxns,41,21,20,10,10,r5k1/pbr2ppp/1p6/2b2N2/2B5/4P3/PP3RPP/5RK1 b - - 8 21,pctumbagahon,2100,,lsfx,2257,,0-1,Sicilian Defense: Alapin Variation,https://lichess.org/S2PYdxns
+189,2023-10,dcmTroVb,47,24,20,10,10,4r1k1/1p2q1pp/p1p2r2/Q2p4/1P1P4/4PR2/P5PP/5RK1 b - - 1 24,vjcheslav,2237,,Stekksta,2106,,1-0,Queen's Pawn Game,https://lichess.org/dcmTroVb
+190,2023-10,uuPIns1k,53,27,20,10,10,6rk/pp3p1p/1qp1rP2/3p4/3P1R2/2Q5/PP4PP/5RK1 b - - 4 27,sussasun,2085,,hchh25,2117,,0-1,"Italian Game: Classical Variation, Greco Gambit, Anderssen Variation",https://lichess.org/uuPIns1k
+191,2023-11,8Oxcej6a,50,25,20,10,10,r5k1/pp4pp/2p4q/2Pbr3/5R2/3BP3/P1Q3PP/5RK1 w - - 0 26,PODKORITOV-LEONID,2217,,classique-2,2160,,0-1,"Queen's Gambit Declined: Cambridge Springs Defense, Capablanca Variation",https://lichess.org/8Oxcej6a
+192,2023-11,r7PWb7aJ,52,26,20,10,10,3r2k1/p3qp1p/1p4p1/2p1P3/3n1P2/P1Q2R2/1P4PP/5RK1 w - - 0 27,big31,2006,,tofik56,2064,,0-1,Queen's Gambit Declined: Modern Variation,https://lichess.org/r7PWb7aJ
+193,2023-12,k1f6bUKN,52,26,20,10,10,5r1k/p4pp1/1pr2b1p/2p5/P2P2R1/2P2P1P/3B1P2/6RK w - - 0 27,JapanIstWeit,2098,,hchh25,2117,,1-0,Four Knights Game,https://lichess.org/k1f6bUKN
+194,2023-12,naZm1Kgx,55,28,20,10,10,2r2nk1/p1q3pp/1pn5/2p2RB1/8/2PP2PP/P3Q2K/5R2 b - - 1 28,hubskrt,2074,,vjcheslav,2212,,1-0,Caro-Kann Defense,https://lichess.org/naZm1Kgx
+195,2024-01,NZJTnrJt,52,26,20,10,10,2r2rk1/p4p1p/1p2N1p1/2b1P3/2P5/3q2R1/P2N1P1P/6RK w - - 0 27,KS_Legion_Legionowo,2051,,BrandrokID,2092,,1-0,Queen's Pawn Game: Symmetrical Variation,https://lichess.org/NZJTnrJt
+196,2024-03,TychsiVT,59,30,20,10,10,6k1/ppb3pp/2pq3r/3p4/3P2P1/2P2P1R/PP1Q2K1/7R b - - 6 30,Eugene_Made,2285,,Omaradonna,2140,,1-0,Scandinavian Defense: Modern Variation,https://lichess.org/TychsiVT
+197,2024-04,v3MDa2ad,49,25,20,10,10,5rk1/1p1rqpp1/2p4p/P2pP3/1P1P1R2/8/1Q4PP/5RK1 b - - 2 25,andrei_fab,2122,,hchh25,2203,,1/2-1/2,Italian Game: Bird's Attack,https://lichess.org/v3MDa2ad
+198,2024-05,4poirIiA,51,26,20,10,10,r5k1/p4pp1/1p2r2p/2p5/2PpP3/3P1R2/PP4PP/5R1K b - - 1 26,temirbulat1,2009,,AadidevSaneesh2011,2027,,0-1,Sicilian Defense: Alapin Variation,https://lichess.org/4poirIiA
+199,2024-06,0HYsEvb0,51,26,20,10,10,r4rk1/p5pp/1p2p3/2p5/2N1PbP1/P2P1R1P/1P6/5RK1 b - - 1 26,Betcomcpiey,2019,,Razzzzo,2130,,1/2-1/2,French Defense: Steiner Variation,https://lichess.org/0HYsEvb0
+200,2024-06,xuaoumWC,54,27,20,10,10,2rqr1k1/p4Rpp/1p6/2pNn3/2P4P/3PP3/P3Q3/5RK1 w - - 0 28,hhornung,2233,,Lion086,2223,,0-1,"English Opening: Anglo-Indian Defense, King's Knight Variation",https://lichess.org/xuaoumWC
+201,2024-07,QorcOQUN,57,29,20,10,10,4r1k1/1p4pp/p1p3r1/2Pp4/1P4q1/P3PR2/1B2Q1P1/5RK1 b - - 5 29,whitehathacker,2008,,wlin2008,2026,,1-0,"Nimzo-Indian Defense: Normal Variation, Bishop Attack, Classical Defense",https://lichess.org/QorcOQUN
+202,2024-07,RK12dXnJ,56,28,20,10,10,2r2rk1/p4pp1/bp2p3/2p5/3PB1P1/1PP2R2/P4R1P/6K1 w - - 0 29,crossdouble,2015,,harvey07,2081,,1-0,Caro-Kann Defense: von Hennig Gambit,https://lichess.org/RK12dXnJ
+203,2024-07,hbTZXEzf,51,26,20,10,10,5rk1/p3rpbp/1p4p1/2pB4/2P2P1P/3PPR2/P7/5RK1 b - - 0 26,vjcheslav,2234,,Vefe2011,2114,,0-1,Bird Opening: Dutch Variation,https://lichess.org/hbTZXEzf
+204,2024-07,lSJZiZBF,41,21,20,10,10,3rr1k1/p4p1p/1pp2RnB/2p5/8/3P3P/PPP3P1/5RK1 b - - 0 21,timoteos,2165,,tittivillus,2084,,1/2-1/2,"Sicilian Defense: Closed, Traditional",https://lichess.org/lSJZiZBF
+205,2024-07,pZQII2TV,53,27,20,10,10,r2r2k1/p4pp1/1p6/1bp1Pp2/7R/2P1B2R/PP4PP/6K1 b - - 5 27,Rykhmanov_Aleksandr,2193,,LittleMoon16,2115,,1-0,"French Defense: Rubinstein Variation, Fort Knox Variation",https://lichess.org/pZQII2TV
+206,2024-07,uS3DVS1X,52,26,20,10,10,3r1rk1/1p3pp1/p1p4p/3pP3/1P1P1R2/P3P1P1/6P1/5RK1 w - - 1 27,drunkalekhine,2096,,Delebarre,2250,,1/2-1/2,"Ruy Lopez: Classical Variation, Central Variation",https://lichess.org/uS3DVS1X
+207,2024-09,OuVXqTgX,51,26,20,10,10,3r2k1/p4p1p/1p4pB/2p1PP2/4p1R1/2Pr4/PP5P/6RK b - - 4 26,RayaanRozario,2050,,Anatoly47,2010,,1-0,Caro-Kann Defense: Karpov Variation,https://lichess.org/OuVXqTgX
+208,2024-09,hXSBQFBw,47,24,20,10,10,6k1/pp1n1rpp/2p4r/3p1P2/3P4/4PRP1/PP4B1/5RK1 b - - 0 24,RomanovViktor,2011,,rhanier,2030,,0-1,Dutch Defense: Queen's Knight Variation,https://lichess.org/hXSBQFBw
+209,2024-09,uqPEXhVg,43,22,20,10,10,r4r1k/pp3pp1/2p5/3p2p1/3P4/P1P1PR2/1P4PP/5RK1 b - - 1 22,mrBean2014,2058,,pavaobjazevic,2350,CM,0-1,Rapport-Jobava System,https://lichess.org/uqPEXhVg
+210,2024-10,ToXtlkVB,43,22,20,10,10,5rk1/pp1n2pp/2pq1R2/3p4/3P4/3B2P1/PP1Q3P/5RK1 b - - 0 22,rxx64,2201,,varista,2123,,0-1,Queen's Gambit Declined,https://lichess.org/ToXtlkVB
+211,2024-12,5Q6GpCu5,60,30,20,10,10,4q1k1/p4pp1/1p2rr2/2p5/2P3p1/1PQ3P1/PB3RB1/5RK1 w - - 0 31,Abracadacabracadabra,2164,,GC3000,2217,,1-0,Hungarian Opening,https://lichess.org/5Q6GpCu5
+212,2024-12,Jrt7V8aO,41,21,20,10,10,r4rk1/pp4pp/2p5/3pP3/4qP2/1Q2PR2/PP5P/5R1K b - - 2 21,nakajima_ml,2155,,killerdeadpool,2073,,1-0,English Opening: Caro-Kann Defensive System,https://lichess.org/Jrt7V8aO
+213,2025-04,8oZhe21g,49,25,20,10,10,r4rk1/p3qppp/1p6/2p2R2/P3P3/2QP4/1P4PP/5RK1 b - - 0 25,hjk64,2185,,fritsj,2225,,1/2-1/2,Sicilian Defense: Nyezhmetdinov-Rossolimo Attack,https://lichess.org/8oZhe21g
+214,2025-04,ae3dxtDT,69,35,20,10,10,r5rk/1p1q1pp1/2p4p/3p4/1Q1P1P2/P3P1R1/5P1P/6RK b - - 0 35,gamecubefan,2173,,TheScientist1976,2254,,1-0,Nimzo-Larsen Attack: Classical Variation,https://lichess.org/ae3dxtDT
+215,2025-04,gI0XnZGB,53,27,20,10,10,5r1k/p4rpp/1p6/2p4q/1PQnPP2/P7/5RBP/5RK1 b - - 4 27,Randomchessplayeratw,2159,,walmarin,2088,,1-0,Bogo-Indian Defense: Grünfeld Variation,https://lichess.org/gI0XnZGB
+216,2025-04,qIPVzUkB,50,25,20,10,10,r5k1/pp1bn1pp/2p5/2Pp4/1P1P4/P4RP1/6BP/5RK1 w - - 0 26,abulfaz71,2006,,jeff2562,2217,,1-0,Dutch Defense: Rubinstein Variation,https://lichess.org/qIPVzUkB
+217,2025-05,75Hjrm3Q,41,21,20,10,10,3r2k1/p4p1p/1p4p1/2p1r3/3q4/1P1P1R2/P1PQ2PP/5R1K b - - 1 21,cironka,2132,,plumrat119,2065,,1-0,"Sicilian Defense: McDonnell Attack, Tal Gambit",https://lichess.org/75Hjrm3Q
+218,2025-06,C9dVCOp9,50,25,20,10,10,6k1/p2rrp1p/1p2pRp1/2p1P3/PP1P4/2P5/6PP/5RK1 w - - 0 26,Padurean_Daniel,2261,,TheGamer_Chess,2175,,1/2-1/2,"French Defense: Rubinstein Variation, Fort Knox Variation",https://lichess.org/C9dVCOp9
+219,2025-09,lK5ePxR9,55,28,20,10,10,3r2k1/p1n1b1pp/1p1r2P1/2p1N3/5PR1/1PB1P3/P1K5/6R1 b - - 0 28,Super_BrainPower,2394,,Tipp-Kick,2230,,1-0,English Opening: Agincourt Defense,https://lichess.org/lK5ePxR9
+220,2025-12,HT3K8DRe,49,25,20,10,10,r5k1/1p1q1pp1/2p5/p1Pp4/3P1R1Q/4r1NP/PP5K/5R2 b - - 2 25,Rhythmofmind,2289,,Zeyad-Ashraf-2013,2175,,1-0,"English Opening: King's English Variation, Two Knights Variation",https://lichess.org/HT3K8DRe
+221,2025-12,WcY1wwzQ,65,33,20,10,10,6k1/p3rpqp/1p3R1p/2pBb3/P1P3P1/1P5P/2Q5/5R1K b - - 0 33,Sungprism,2075,,Mikel007,2057,,0-1,Sicilian Defense: French Variation,https://lichess.org/WcY1wwzQ
+222,2025-12,WlRoKFwc,53,27,20,10,10,r4rk1/1p3pp1/p1p4p/3p1R2/2PP1RN1/1P5P/1P4P1/6K1 b - - 0 27,lisnowolf,2000,,poiswalot,2027,,1-0,Italian Game: Classical Variation,https://lichess.org/WlRoKFwc
+223,2026-01,gLEllDiJ,49,25,20,10,10,6k1/p2nrp1p/1p1r2p1/2p5/4P3/1P4PP/P1P2RB1/5RK1 b - - 4 25,Omenjaws,2177,,dromihait,2258,,0-1,Nimzo-Larsen Attack: Classical Variation,https://lichess.org/gLEllDiJ
+224,2026-02,bdr5f9M3,61,31,20,10,10,3r1r1k/p1q3pp/1p2n3/2p1PN2/8/2P2RQP/P5P1/5RK1 b - - 0 31,HesenEsrefov2014,2206,,geneh59,2285,,1-0,French Defense: Exchange Variation,https://lichess.org/bdr5f9M3
+225,2026-03,3wlcsw5d,69,35,20,10,10,4q1k1/1p3p1p/2pnr3/3p1p2/PP1P1P2/3Q1R2/6PP/5RK1 b - - 2 35,betolini,2236,,GoneNowhere,2207,,1-0,Queen's Gambit Declined: Charousek Variation,https://lichess.org/3wlcsw5d
+226,2026-04,BQbg3RAI,50,25,20,10,10,3r2k1/p3r1pp/1p3p2/2p1q3/4P3/1PP1Q3/1P3RPP/5RK1 w - - 0 26,legrandrandonneur,2031,,PeregoNik_Smolensk,2016,,1/2-1/2,Vienna Game: Max Lange Defense,https://lichess.org/BQbg3RAI
+227,2026-07,h5sBP2US,51,26,20,10,10,r5k1/1p1b1pQp/1pp5/3pP3/1P6/2P2R2/r3B1PP/5R1K b - - 0 26,AlexanderMitrofanov,2184,,refell,2091,,1-0,Four Knights Game: Spanish Variation,https://lichess.org/h5sBP2US
+228,2026-07,pYm39dVe,67,34,20,10,10,r5kr/1p2bpp1/2p5/3pPK1P/p2P4/P3BP2/1P5R/7R b - - 0 34,Ast_F,2269,,Hulscher_1979,2156,,1/2-1/2,"Petrov's Defense: Modern Attack, Center Variation",https://lichess.org/pYm39dVe
+229,2026-08,FGC4fmna,67,34,20,10,10,7k/p4p1p/1p3b1r/2p1rR2/2PpBR2/1P1P2P1/P6P/6K1 b - - 2 34,Q1m,2119,,Yar_Lagan,2068,,1-0,Nimzo-Larsen Attack: Classical Variation,https://lichess.org/FGC4fmna
+230,2026-09,G5ZNwPSO,47,24,20,10,10,4r1k1/1p3p1p/p1p3p1/3p4/4r3/PPP1PR2/3P2PP/5RK1 b - - 2 24,stavasoli,2017,,GRANDMASTER-MADE,2125,,1-0,Bird Opening,https://lichess.org/G5ZNwPSO
+231,2026-09,bRxVwLwu,41,21,20,10,10,5rk1/pp3p1p/2p2R1p/3p3r/8/1P2P3/P1PP2PP/5RK1 b - - 1 21,stavasoli,2010,,Uhebniy,2171,,0-1,Bird Opening: Dutch Variation,https://lichess.org/bRxVwLwu
+232,2026-11,c9zb2znc,44,22,20,10,10,r4rk1/p2pqpp1/1p6/2p1P3/P1QP4/2P3P1/5R2/2B2RK1 w - - 0 23,Sooneroo,2293,,chezstar7,2003,,1-0,English Opening: King's English Variation,https://lichess.org/game/c9zb2znc
