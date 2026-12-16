@@ -1,0 +1,310 @@
+# pattern_search_003.yml - workflow that runs pattern_search_002.py. Searches many months of
+# the "classical" release for a board pattern.
+#   1. CQLi (the fast CQL engine from cql64.com) searches every month with the
+#      query file patterns/<pattern>.cql and keeps the games that match,
+#      marking each matching position with the comment {CQLMATCH}.
+#   2. pattern_search_002.py checks those positions against the pattern's exact
+#      Python rules, applies optional header filters (title, Elo), keeps each
+#      game's emptiest match, ranks them, and draws the top boards.
+# Everything runs on one GitHub machine: CQLi needs only seconds per month.
+#
+# To start: repository -> Actions tab -> "Pattern search 003" -> Run workflow,
+# fill in the boxes (or keep the defaults), press the green Run workflow button.
+#
+# What you get:
+#   - stats and the top boards' list on the run's Summary page, with a link to
+#   - the folder results/<result name>/ in the repository: the .csv, the
+#     _stats.txt and the _top_NN.png sheets, viewable on GitHub by clicking them
+#   - pattern_<pattern>_<first>_<last>.zip (the .csv of ALL matches, the
+#     _top_01.png, _top_02.png ... picture sheets of the top N boards, 4 per
+#     sheet, and the _stats.txt) under the run's Artifacts
+#     (90 days) and added to the release "patterns"
+#
+# Versions: workflow files are numbered on their own (this is 003); the comment
+# on line 1 says which script version it runs. Keep only the current workflow in
+# .github/workflows so the Actions tab shows one "Pattern search".
+#
+# Version history
+#   002  results folder in the repository, retries, reuse of CQLi matches
+#   003  working files renamed ps_months.txt / ps_counts.tsv / ps_assets.txt
+#        (months.txt clashed with the repository's own months.txt and stopped
+#        the results-folder save); that save now runs last, after the release
+#        upload.
+#
+# To add a pattern: put patterns/<name>.cql in the repository. Without Python
+# rules for it in pattern_search_002.py, every CQL match is accepted.
+#
+# Downloads are retried up to 5 times if GitHub's connection drops.
+#
+# Re-using a previous search: every run also adds
+# cql_matches_<pattern>_<first>_<last>.zip to the release (CQLi's matched games).
+# Put that file name in the "reuse" box to skip the downloads and CQLi and only
+# re-run the Python pass (new title / Elo filters, more boards): a minute or two.
+
+name: Pattern search 003
+run-name: Pattern search 003 ${{ inputs.pattern }} ${{ inputs.months }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      pattern:
+        description: "Pattern name (uses patterns/<name>.cql)"
+        required: true
+        default: "battery_diagonal"
+      months:
+        description: "Months: one (2024-03), a list (2024-03,2024-05) or a range (2020-01..2026-11)"
+        required: true
+        default: "2020-01..2026-11"
+      top_n:
+        description: "Boards to draw, 4 per sheet (the CSV always has every match)"
+        required: true
+        default: "5"
+      title:
+        description: "Only games where a player has this Lichess title, e.g. GM (empty = any)"
+        required: false
+        default: ""
+      min_elo:
+        description: "Only games where both players are rated at least this (empty = any)"
+        required: false
+        default: ""
+      reuse:
+        description: "Re-use CQLi matches from an earlier run: cql_matches_....zip name (empty = search again)"
+        required: false
+        default: ""
+      source_tag:
+        description: "Release holding the classical_YYYY-MM.zip files"
+        required: true
+        default: "classical"
+      release_tag:
+        description: "Release the result is added to"
+        required: true
+        default: "patterns"
+
+permissions:
+  contents: write                   # needed to add the result to the release
+
+jobs:
+  search:
+    name: Search ${{ inputs.pattern }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: pip install chess cairosvg pillow
+
+      - name: Install CQLi
+        if: ${{ inputs.reuse == '' }}
+        run: |
+          curl -sSL -o cqli.zip https://cql64.com/downloads/cqli-1.0.8-linux.zip
+          mkdir -p cqli_bin
+          unzip -q -o cqli.zip -d cqli_bin
+          CQLI=$(find cqli_bin -type f -name cqli | head -1)
+          chmod +x "$CQLI"
+          echo "CQLI=$(realpath "$CQLI")" >> "$GITHUB_ENV"
+          "$CQLI" -version || true
+
+      - name: Check the pattern file
+        if: ${{ inputs.reuse == '' }}
+        env:
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          if [ ! -f "patterns/${PATTERN}.cql" ]; then
+            echo "patterns/${PATTERN}.cql not found in the repository"; exit 1
+          fi
+          echo "Query patterns/${PATTERN}.cql:"
+          cat "patterns/${PATTERN}.cql"
+
+      - name: Work out the months
+        if: ${{ inputs.reuse == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MONTHS: ${{ inputs.months }}
+          TAG: ${{ inputs.source_tag }}
+        run: |
+          gh release view "$TAG" --json assets --jq '.assets[].name' > ps_assets.txt
+          python3 - <<'PY'
+          import os, re, sys
+          text = os.environ["MONTHS"].replace(" ", "")
+          months = []
+          for part in filter(None, text.split(",")):
+              a, b = part.split("..", 1) if ".." in part else (part, part)
+              for m in (a, b):
+                  if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m):
+                      sys.exit(f"'{m}' is not a month like 2024-03")
+              y, mo = int(a[:4]), int(a[5:])
+              while (y, mo) <= (int(b[:4]), int(b[5:])):
+                  months.append(f"{y:04d}-{mo:02d}")
+                  mo += 1
+                  if mo == 13:
+                      y, mo = y + 1, 1
+          months = sorted(set(months))
+          have = set(open("ps_assets.txt").read().split())
+          found = [m for m in months if f"classical_{m}.zip" in have]
+          missing = [m for m in months if m not in found]
+          if not found:
+              sys.exit("none of those months are in the release")
+          open("ps_months.txt", "w").write("\n".join(found) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Months: {len(found)} found in the release\n")
+              f.write("Missing (skipped): " + (", ".join(missing) if missing else "none") + "\n")
+          print(f"{len(found)} months; missing: {missing or 'none'}")
+          PY
+
+      - name: Run CQLi on every month
+        if: ${{ inputs.reuse == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.source_tag }}
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          mkdir -p matches src
+          : > ps_counts.tsv
+          while read -r M; do
+            [ -n "$M" ] || continue
+            for TRY in 1 2 3 4 5; do
+              gh release download "$TAG" --pattern "classical_${M}.zip" --dir src --clobber && break
+              echo "download of $M failed (try $TRY of 5) - waiting and retrying"
+              sleep $((TRY * 15))
+              [ "$TRY" = 5 ] && { echo "giving up on $M"; exit 1; }
+            done
+            unzip -q -o "src/classical_${M}.zip" -d src
+            PGN="src/classical_${M}.pgn"
+            GAMES=$(grep -c '^\[Event ' "$PGN" || true)
+            T0=$(date +%s.%N)
+            "$CQLI" -i "$PGN" -o "matches/matches_${M}.pgn" \
+              --matchstring CQLMATCH --noheader --lineincrement 0 \
+              "patterns/${PATTERN}.cql"
+            T1=$(date +%s.%N)
+            SECS=$(python3 -c "print(round($T1 - $T0, 1))")
+            FOUND=0
+            [ -f "matches/matches_${M}.pgn" ] && FOUND=$(grep -c '^\[Event ' "matches/matches_${M}.pgn" || true)
+            printf "%s\t%s\t%s\n" "$M" "$GAMES" "$SECS" >> ps_counts.tsv
+            echo "$M: $GAMES games, CQLi matched $FOUND, ${SECS} s"
+            rm -f "$PGN" "src/classical_${M}.zip" src/*_stats.txt
+          done < ps_months.txt
+          FIRST=$(head -1 ps_months.txt); LAST=$(tail -1 ps_months.txt)
+          mkdir -p ps_out
+          zip -q -9 "ps_out/cql_matches_${PATTERN}_${FIRST}_${LAST}.zip" matches/*.pgn ps_counts.tsv ps_months.txt \
+            || zip -q -9 "ps_out/cql_matches_${PATTERN}_${FIRST}_${LAST}.zip" ps_counts.tsv ps_months.txt
+
+      - name: Get the CQLi matches of an earlier run
+        if: ${{ inputs.reuse != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+          REUSE: ${{ inputs.reuse }}
+        run: |
+          for TRY in 1 2 3 4 5; do
+            gh release download "$TAG" --pattern "$REUSE" --dir reuse --clobber && break
+            echo "download failed (try $TRY of 5) - waiting and retrying"
+            sleep $((TRY * 15))
+            [ "$TRY" = 5 ] && { echo "giving up"; exit 1; }
+          done
+          unzip -q -o "reuse/$REUSE" -d reuse_unz
+          mkdir -p matches
+          cp reuse_unz/matches/*.pgn matches/ 2>/dev/null || true
+          for f in ps_months.txt ps_counts.tsv; do
+            if [ -f "reuse_unz/$f" ]; then cp "reuse_unz/$f" "$f"; fi
+          done
+          ls matches | head
+          echo "Re-using **$REUSE** (no new search)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check, rank and draw (Python second pass)
+        env:
+          PS_PATTERN: ${{ inputs.pattern }}
+          PS_MATCH_DIR: matches
+          PS_COUNTS: ps_counts.tsv
+          PS_TITLE: ${{ inputs.title }}
+          PS_MIN_ELO: ${{ inputs.min_elo }}
+          PS_TOP_N: ${{ inputs.top_n }}
+          PS_OUT_DIR: ps_out
+        run: python pattern_search_002.py
+
+      - name: Zip the result
+        env:
+          PATTERN: ${{ inputs.pattern }}
+          TITLE: ${{ inputs.title }}
+          MIN_ELO: ${{ inputs.min_elo }}
+        run: |
+          FIRST=$(head -1 ps_months.txt); LAST=$(tail -1 ps_months.txt)
+          NAME="pattern_${PATTERN}_${FIRST}_${LAST}"
+          [ -n "$TITLE" ] && NAME="${NAME}_${TITLE}"
+          [ -n "$MIN_ELO" ] && NAME="${NAME}_elo${MIN_ELO}"
+          echo "RESULT_NAME=${NAME}" >> "$GITHUB_ENV"
+          cd ps_out
+          zip -q -9 "${NAME}.zip" pattern_${PATTERN}.csv pattern_${PATTERN}_stats.txt pattern_${PATTERN}_top_*.png 2>/dev/null || \
+            zip -q -9 "${NAME}.zip" pattern_${PATTERN}.csv pattern_${PATTERN}_stats.txt
+          ls -l
+
+      - name: Show the results on the run's Summary page
+        if: always()
+        run: |
+          shopt -s nullglob
+          for s in ps_out/*_stats.txt; do
+            echo "### $(basename "$s")" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            cat "$s" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.RESULT_NAME }}_run${{ github.run_id }}
+          path: ps_out/*.zip
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+
+      - name: Add the result to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Pattern search results" \
+              --notes "Board-pattern searches over the classical extracts (CQLi first pass, Python second pass). One zip per pattern and month range: CSV of matches, picture of the top boards, stats."
+          for z in ps_out/*.zip; do
+            gh release upload "$TAG" "$z" --clobber
+            echo "Added to release **$TAG**: $(basename "$z")" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Save the results into the repository (viewable on GitHub without downloading)
+        # Last on purpose: if this step fails, the zips are already in the release.
+        env:
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          DEST="results/${RESULT_NAME:?}"
+          mkdir -p "$DEST"
+          rm -f "${DEST:?}"/*
+          cp ps_out/pattern_${PATTERN}.csv ps_out/pattern_${PATTERN}_stats.txt "$DEST"/
+          cp ps_out/pattern_${PATTERN}_top_*.png "$DEST"/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if git diff --cached --quiet; then
+            echo "nothing new to save"
+          else
+            git commit -q -m "Pattern search results: ${RESULT_NAME}"
+            SAVED=no
+            for TRY in 1 2 3 4 5; do
+              if git pull -q --rebase --autostash && git push -q; then SAVED=yes; break; fi
+              echo "push failed (try $TRY of 5) - retrying"
+              sleep $((TRY * 10))
+            done
+            if [ "$SAVED" != yes ]; then
+              echo "Could not save the results folder (the zip in the release still has everything)"
+              exit 1
+            fi
+          fi
+          echo "Results folder: https://github.com/${GITHUB_REPOSITORY}/tree/${GITHUB_REF_NAME}/${DEST}" >> "$GITHUB_STEP_SUMMARY"
