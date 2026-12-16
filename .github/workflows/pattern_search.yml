@@ -1,9 +1,9 @@
-# Pattern search (version for pattern_search_001.py) - searches many months of
+# Pattern search (version for pattern_search_002.py) - searches many months of
 # the "classical" release for a board pattern.
 #   1. CQLi (the fast CQL engine from cql64.com) searches every month with the
 #      query file patterns/<pattern>.cql and keeps the games that match,
 #      marking each matching position with the comment {CQLMATCH}.
-#   2. pattern_search_001.py checks those positions against the pattern's exact
+#   2. pattern_search_002.py checks those positions against the pattern's exact
 #      Python rules, applies optional header filters (title, Elo), keeps each
 #      game's emptiest match, ranks them, and draws the top boards.
 # Everything runs on one GitHub machine: CQLi needs only seconds per month.
@@ -13,12 +13,18 @@
 #
 # What you get:
 #   - stats and the top boards' list on the run's Summary page
-#   - pattern_<pattern>_<first>_<last>.zip (the .csv of all matches, the
-#     _top.png picture sheet, the _stats.txt) under the run's Artifacts
+#   - pattern_<pattern>_<first>_<last>.zip (the .csv of ALL matches, the
+#     _top_01.png, _top_02.png ... picture sheets of the top N boards, 4 per
+#     sheet, and the _stats.txt) under the run's Artifacts
 #     (90 days) and added to the release "patterns"
 #
 # To add a pattern: put patterns/<name>.cql in the repository. Without Python
-# rules for it in pattern_search_001.py, every CQL match is accepted.
+# rules for it in pattern_search_002.py, every CQL match is accepted.
+#
+# Re-using a previous search: every run also adds
+# cql_matches_<pattern>_<first>_<last>.zip to the release (CQLi's matched games).
+# Put that file name in the "reuse" box to skip the downloads and CQLi and only
+# re-run the Python pass (new title / Elo filters, more boards): a minute or two.
 
 name: Pattern search
 run-name: Pattern search ${{ inputs.pattern }} ${{ inputs.months }}
@@ -35,7 +41,7 @@ on:
         required: true
         default: "2020-01..2026-11"
       top_n:
-        description: "Boards on the picture sheet"
+        description: "Boards to draw, 4 per sheet (the CSV always has every match)"
         required: true
         default: "5"
       title:
@@ -44,6 +50,10 @@ on:
         default: ""
       min_elo:
         description: "Only games where both players are rated at least this (empty = any)"
+        required: false
+        default: ""
+      reuse:
+        description: "Re-use CQLi matches from an earlier run: cql_matches_....zip name (empty = search again)"
         required: false
         default: ""
       source_tag:
@@ -74,6 +84,7 @@ jobs:
         run: pip install chess cairosvg pillow
 
       - name: Install CQLi
+        if: ${{ inputs.reuse == '' }}
         run: |
           curl -sSL -o cqli.zip https://cql64.com/downloads/cqli-1.0.8-linux.zip
           mkdir -p cqli_bin
@@ -84,6 +95,7 @@ jobs:
           "$CQLI" -version || true
 
       - name: Check the pattern file
+        if: ${{ inputs.reuse == '' }}
         env:
           PATTERN: ${{ inputs.pattern }}
         run: |
@@ -94,6 +106,7 @@ jobs:
           cat "patterns/${PATTERN}.cql"
 
       - name: Work out the months
+        if: ${{ inputs.reuse == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -130,6 +143,7 @@ jobs:
           PY
 
       - name: Run CQLi on every month
+        if: ${{ inputs.reuse == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -156,6 +170,24 @@ jobs:
             echo "$M: $GAMES games, CQLi matched $FOUND, ${SECS} s"
             rm -f "$PGN" "src/classical_${M}.zip" src/*_stats.txt
           done < months.txt
+          FIRST=$(head -1 months.txt); LAST=$(tail -1 months.txt)
+          mkdir -p ps_out
+          zip -q -9 "ps_out/cql_matches_${PATTERN}_${FIRST}_${LAST}.zip" matches/*.pgn counts.tsv months.txt \
+            || zip -q -9 "ps_out/cql_matches_${PATTERN}_${FIRST}_${LAST}.zip" counts.tsv months.txt
+
+      - name: Get the CQLi matches of an earlier run
+        if: ${{ inputs.reuse != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+          REUSE: ${{ inputs.reuse }}
+        run: |
+          gh release download "$TAG" --pattern "$REUSE" --dir reuse
+          unzip -q -o "reuse/$REUSE"
+          mkdir -p matches
+          ls matches | head
+          echo "Re-using **$REUSE** (no new search)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check, rank and draw (Python second pass)
         env:
@@ -166,17 +198,21 @@ jobs:
           PS_MIN_ELO: ${{ inputs.min_elo }}
           PS_TOP_N: ${{ inputs.top_n }}
           PS_OUT_DIR: ps_out
-        run: python pattern_search_001.py
+        run: python pattern_search_002.py
 
       - name: Zip the result
         env:
           PATTERN: ${{ inputs.pattern }}
+          TITLE: ${{ inputs.title }}
+          MIN_ELO: ${{ inputs.min_elo }}
         run: |
           FIRST=$(head -1 months.txt); LAST=$(tail -1 months.txt)
           NAME="pattern_${PATTERN}_${FIRST}_${LAST}"
+          [ -n "$TITLE" ] && NAME="${NAME}_${TITLE}"
+          [ -n "$MIN_ELO" ] && NAME="${NAME}_elo${MIN_ELO}"
           echo "RESULT_NAME=${NAME}" >> "$GITHUB_ENV"
           cd ps_out
-          zip -q -9 "${NAME}.zip" pattern_${PATTERN}.csv pattern_${PATTERN}_stats.txt pattern_${PATTERN}_top.png 2>/dev/null || \
+          zip -q -9 "${NAME}.zip" pattern_${PATTERN}.csv pattern_${PATTERN}_stats.txt pattern_${PATTERN}_top_*.png 2>/dev/null || \
             zip -q -9 "${NAME}.zip" pattern_${PATTERN}.csv pattern_${PATTERN}_stats.txt
           ls -l
 
